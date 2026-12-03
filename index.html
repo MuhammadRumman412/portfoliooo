@@ -84,6 +84,10 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 #lightfall{position:absolute;inset:0;z-index:0;pointer-events:none}
 #lightfall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,var(--night)),radial-gradient(ellipse 70% 60% at 50% 62%,rgba(5,6,18,.7),transparent 80%),linear-gradient(180deg,rgba(8,11,36,.35),rgba(8,11,36,.5))}
 .hero > *:not(#lightfall){position:relative;z-index:1}
+/* LightPillar: page-wide background behind everything (script at the end of body).
+   z-index:-1 keeps it under the hero's Lightfall canvas and under the opaque daylight band; JS sets the opacity from scroll */
+#pillar{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0;mix-blend-mode:screen}
+#pillar canvas{display:block;width:100%;height:100%}
 .hero-top{text-align:center}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;font-size:.92rem;color:#d6d5e6;background:rgba(14,19,54,.72)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
@@ -391,6 +395,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 </nav>
 
 <div id="progress"></div>
+<div id="pillar" aria-hidden="true"><canvas></canvas></div>
 
 <header class="hero">
   <div id="lightfall" aria-hidden="true"></div>
@@ -876,6 +881,394 @@ try{
   requestAnimationFrame(loop);
   document.body.classList.add('lf-on');
 }catch(err){console.warn('Lightfall unavailable',err)}
+</script>
+
+<!-- LightPillar (React Bits) ported to vanilla JS: page-wide background that takes over after the hero.
+     It fades in as the hero (Lightfall) scrolls away, fades out over the last screen, scrubs with scroll,
+     follows the pointer and pulses on click. It only draws while it can be seen. -->
+<script>
+(function(){
+  const host=document.getElementById('pillar'),canvas=host&&host.firstElementChild;
+  const gl=canvas&&canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
+  if(!gl){if(host)host.remove();return}
+
+  // look: colours from the site theme (Lightfall indigo -> --rose); maxOpacity keeps text readable on top
+  const S={topColor:'#5227FF',bottomColor:'#FF9FFC',intensity:1,rotationSpeed:.3,flow:1,glowAmount:.002,bloom:.5,
+    pillarWidth:3,pillarHeight:.4,pillarRotation:25,twist:.4,detail:4,noiseIntensity:.5,fade:0,scale:.5,
+    maxOpacity:.45,  // strongest the pillar gets, between hero and page end (higher hurts text contrast)
+    scrollFlow:.0012,// how far one scrolled pixel pushes the animation (scrolling up runs it back)
+    scrollSway:24};  // degrees the pillar swings from page top to page end
+
+  const VERTEX=`#version 300 es
+in vec2 aPosition;
+void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;
+
+  const MARCH=`#version 300 es
+precision highp float;
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec2 uTarget;
+uniform vec2 uRot;
+uniform vec2 uPillarRot;
+uniform vec2 uWave;
+uniform float uShift;
+uniform float uPillarWidth;
+uniform float uPillarHeight;
+uniform int uDetail;
+uniform vec3 uTopColor;
+uniform vec3 uBottomColor;
+uniform float uGlowAmount;
+uniform float uWidthNorm;
+out vec4 outColor;
+
+void main() {
+  vec2 vUv = gl_FragCoord.xy / uTarget;
+  vec2 uv = (vUv * 2.0 - 1.0) * vec2(uResolution.x / uResolution.y, 1.0);
+  uv.x -= uShift;
+  uv = vec2(uPillarRot.x * uv.x - uPillarRot.y * uv.y, uPillarRot.y * uv.x + uPillarRot.x * uv.y);
+
+  vec3 ro = vec3(0.0, 0.0, -10.0);
+  vec3 rd = normalize(vec3(uv, 1.0));
+  vec3 origin = vec3(uRot.x * ro.x - uRot.y * ro.z, ro.y, uRot.y * ro.x + uRot.x * ro.z);
+  vec3 dir = vec3(uRot.x * rd.x - uRot.y * rd.z, rd.y, uRot.y * rd.x + uRot.x * rd.z);
+
+  float glow = 0.0;
+  float lift = 0.0;
+  float t = 0.1;
+  for (int i = 0; i < 80; i++) {
+    vec3 p = origin + dir * t;
+    vec3 q = p;
+    q.y = p.y * uPillarHeight + uTime;
+
+    float freq = 1.0;
+    float amp = 1.0;
+    for (int j = 0; j < 6; j++) {
+      if (j >= uDetail) break;
+      q.xz = vec2(uWave.y * q.x - uWave.x * q.z, uWave.x * q.x + uWave.y * q.z);
+      q += cos(q.zxy * freq - uTime * float(j) * 2.0) * amp;
+      freq *= 2.0;
+      amp *= 0.5;
+    }
+
+    float d = length(cos(q.xz)) - 0.2;
+    float bound = length(p.xz) - uPillarWidth;
+    float h = max(4.0 - abs(d - bound), 0.0);
+    d = max(d, bound) + h * h * 0.015625;
+    d = abs(d) * 0.15 + 0.01;
+
+    float weight = 1.0 / d;
+    glow += weight;
+    lift += clamp((15.0 - p.y) / 30.0, 0.0, 1.0) * weight;
+
+    t += d;
+    if (t > 50.0) break;
+  }
+
+  vec3 col = tanh((uBottomColor * glow + (uTopColor - uBottomColor) * lift) * uGlowAmount / uWidthNorm);
+  float peak = max(col.r, max(col.g, col.b));
+  outColor = vec4(col, smoothstep(0.62, 1.0, peak));
+}`;
+
+  const COMPOSITE=`#version 300 es
+precision highp float;
+uniform sampler2D uField;
+uniform vec2 uFieldSize;
+uniform vec2 uView;
+uniform vec2 uAspect;
+uniform vec2 uPillarRot;
+uniform float uShift;
+uniform float uIntensity;
+uniform float uNoiseIntensity;
+uniform float uBloom;
+uniform float uFade;
+uniform float uReveal;
+uniform float uFlare;
+uniform vec4 uPulses[3];
+out vec4 outColor;
+
+vec3 tap(vec2 uv) {
+  return textureLod(uField, uv, 0.0).rgb;
+}
+
+vec3 bicubic(vec2 uv) {
+  vec2 position = uv * uFieldSize;
+  vec2 center = floor(position - 0.5) + 0.5;
+  vec2 f = position - center;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+  vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+  vec2 w3 = f * f * (-0.5 + 0.5 * f);
+  vec2 w12 = w1 + w2;
+  vec2 t0 = (center - 1.0) / uFieldSize;
+  vec2 t3 = (center + 2.0) / uFieldSize;
+  vec2 t12 = (center + w2 / w12) / uFieldSize;
+  vec3 result = vec3(0.0);
+  result += tap(vec2(t0.x, t0.y)) * w0.x * w0.y;
+  result += tap(vec2(t12.x, t0.y)) * w12.x * w0.y;
+  result += tap(vec2(t3.x, t0.y)) * w3.x * w0.y;
+  result += tap(vec2(t0.x, t12.y)) * w0.x * w12.y;
+  result += tap(vec2(t12.x, t12.y)) * w12.x * w12.y;
+  result += tap(vec2(t3.x, t12.y)) * w3.x * w12.y;
+  result += tap(vec2(t0.x, t3.y)) * w0.x * w3.y;
+  result += tap(vec2(t12.x, t3.y)) * w12.x * w3.y;
+  result += tap(vec2(t3.x, t3.y)) * w3.x * w3.y;
+  return max(result, 0.0);
+}
+
+float smootherstep01(float t) {
+  t = clamp(t, 0.0, 1.0);
+  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uView;
+  vec3 col = bicubic(uv);
+
+  if (uBloom > 0.0) {
+    vec4 l3 = textureLod(uField, uv, 3.0);
+    vec4 l4 = textureLod(uField, uv, 4.0);
+    vec4 l5 = textureLod(uField, uv, 5.0);
+    vec4 l6 = textureLod(uField, uv, 6.0);
+    float halo = l3.a * 0.3 + l4.a * 0.3 + l5.a * 0.25 + l6.a * 0.15;
+    vec3 tint = l4.rgb + l5.rgb;
+    tint /= max(max(tint.r, max(tint.g, tint.b)), 0.001);
+    vec3 glow = clamp(tint * halo * uBloom * 1.1, 0.0, 1.0);
+    col = 1.0 - (1.0 - clamp(col, 0.0, 1.0)) * (1.0 - glow);
+  }
+
+  vec2 p = (uv * 2.0 - 1.0) * uAspect;
+  p.x -= uShift;
+  float axis = uPillarRot.y * p.x + uPillarRot.x * p.y;
+
+  float boost = 0.0;
+  for (int i = 0; i < 3; i++) {
+    vec4 pulse = uPulses[i];
+    if (pulse.y <= 0.0) continue;
+    float offset = (axis - pulse.x) / 0.24;
+    boost += exp(-offset * offset) * pulse.y;
+  }
+  float head = (axis - uReveal + 0.35) / 0.3;
+  boost += exp(-head * head) * uFlare;
+  float lum = max(col.r, max(col.g, col.b));
+  col += mix(col, vec3(lum), 0.45) * boost * 1.8;
+
+  col -= fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) / 15.0 * uNoiseIntensity;
+  vec3 result = clamp(col * uIntensity, 0.0, 1.0);
+
+  float mask = smoothstep(uReveal, uReveal - 0.9, axis);
+  float edge = uFade * 0.5;
+  if (edge > 0.0) {
+    mask *= smootherstep01(uv.x / edge) * smootherstep01((1.0 - uv.x) / edge);
+    mask *= smootherstep01(uv.y / edge) * smootherstep01((1.0 - uv.y) / edge);
+  }
+  outColor = vec4(result * mask, 1.0);
+}`;
+
+  const INTRO_SECONDS=2.1,PULSE_LIFE=1.4,MIN_SCALE=.25;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const easeOut=t=>1-Math.pow(1-t,3);
+  const ease=t=>t*t*t*(t*(t*6-15)+10);
+  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+  const hexToRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  const TOP=hexToRGB(S.topColor),BOTTOM=hexToRGB(S.bottomColor);
+
+  const compile=(type,src)=>{
+    const sh=gl.createShader(type);if(!sh)return null;
+    gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(gl.getShaderParameter(sh,gl.COMPILE_STATUS))return sh;
+    console.warn('LightPillar shader',gl.getShaderInfoLog(sh));gl.deleteShader(sh);return null;
+  };
+  const link=fragSrc=>{
+    const v=compile(gl.VERTEX_SHADER,VERTEX),f=compile(gl.FRAGMENT_SHADER,fragSrc),program=gl.createProgram();
+    if(!v||!f||!program)return null;
+    gl.attachShader(program,v);gl.attachShader(program,f);gl.bindAttribLocation(program,0,'aPosition');
+    gl.linkProgram(program);gl.deleteShader(v);gl.deleteShader(f);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return null}
+    const uniforms={},n=gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<n;i++){const info=gl.getActiveUniform(program,i);if(info)uniforms[info.name.replace(/\[0\]$/,'')]=gl.getUniformLocation(program,info.name)}
+    return {program,uniforms};
+  };
+
+  // GPU resources; rebuilt after a lost WebGL context comes back
+  let R=null;
+  const build=()=>{
+    const march=link(MARCH),comp=link(COMPOSITE);
+    if(!march||!comp){R=null;return}
+    const vao=gl.createVertexArray();
+    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    R={march,comp,vao,float:!!gl.getExtension('EXT_color_buffer_float'),fb:gl.createFramebuffer(),tex:null,w:0,h:0};
+  };
+  const sizeTarget=(w,h)=>{
+    if(R.w===w&&R.h===h)return;
+    R.w=w;R.h=h;
+    if(R.tex)gl.deleteTexture(R.tex);
+    R.tex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,R.tex);
+    gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(w,h)))+1,R.float?gl.RGBA16F:gl.RGBA8,w,h);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,R.tex,0);
+  };
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const view={width:1,height:1};
+  const pointer={x:0,inside:false};
+  const pulses=[],pulseData=new Float32Array(12);
+  const state={clock:0,intro:reduce?1:0,touch:0,spin:0,lean:0,shift:0,sway:0,swayTo:0,governor:1,slow:0,quick:0};
+  let raf=0,last=0,visible=false;
+
+  const tiltOf=()=>((S.pillarRotation+state.lean+state.sway)*Math.PI)/180;
+  const render=()=>{
+    if(!R)return;
+    const scale=Math.max(MIN_SCALE,S.scale*state.governor);
+    sizeTarget(Math.max(1,Math.round(view.width*scale)),Math.max(1,Math.round(view.height*scale)));
+    const grow=ease(state.intro),rise=easeOut(state.intro),tilt=tiltOf();
+    const angle=state.clock*.3+state.spin,width=S.pillarWidth*(.3+.7*grow);
+
+    gl.bindVertexArray(R.vao);
+    const m=R.march.uniforms;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,R.fb);
+    gl.viewport(0,0,R.w,R.h);
+    gl.useProgram(R.march.program);
+    gl.uniform1f(m.uTime,state.clock*S.flow);
+    gl.uniform2f(m.uResolution,view.width,view.height);
+    gl.uniform2f(m.uTarget,R.w,R.h);
+    gl.uniform2f(m.uRot,Math.cos(angle),Math.sin(angle));
+    gl.uniform2f(m.uPillarRot,Math.cos(tilt),Math.sin(tilt));
+    gl.uniform2f(m.uWave,Math.sin(S.twist),Math.cos(S.twist));
+    gl.uniform1f(m.uShift,state.shift);
+    gl.uniform1f(m.uPillarWidth,width);
+    gl.uniform1f(m.uPillarHeight,S.pillarHeight);
+    gl.uniform1i(m.uDetail,S.detail);
+    gl.uniform3fv(m.uTopColor,TOP);
+    gl.uniform3fv(m.uBottomColor,BOTTOM);
+    gl.uniform1f(m.uGlowAmount,S.glowAmount);
+    gl.uniform1f(m.uWidthNorm,width/3);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindTexture(gl.TEXTURE_2D,R.tex);
+    if(S.bloom>0)gl.generateMipmap(gl.TEXTURE_2D);
+
+    pulseData.fill(0);
+    pulses.forEach((p,i)=>pulseData.set([p.axis+p.age*1.7,Math.exp(-p.age/(PULSE_LIFE*.45)),0,0],i*4));
+
+    const c=R.comp.uniforms;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.useProgram(R.comp.program);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D,R.tex);
+    gl.uniform1i(c.uField,0);
+    gl.uniform2f(c.uFieldSize,R.w,R.h);
+    gl.uniform2f(c.uView,canvas.width,canvas.height);
+    gl.uniform2f(c.uAspect,view.width/view.height,1);
+    gl.uniform2f(c.uPillarRot,Math.cos(tilt),Math.sin(tilt));
+    gl.uniform1f(c.uShift,state.shift);
+    gl.uniform1f(c.uIntensity,S.intensity*(.15+.85*rise)*(1+.12*state.touch));
+    gl.uniform1f(c.uNoiseIntensity,S.noiseIntensity);
+    gl.uniform1f(c.uBloom,S.bloom);
+    gl.uniform1f(c.uFade,S.fade);
+    const span=view.width/view.height+1.2;
+    gl.uniform1f(c.uReveal,state.intro>=1?1e4:-span+rise*(span*2+1.2));
+    gl.uniform1f(c.uFlare,state.intro>=1?0:(1-rise)*1.3*Math.min(1,state.intro*8));
+    gl.uniform4fv(c.uPulses,pulseData);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+
+  // drop the internal resolution when frames run slow, raise it again when they are fast
+  const tune=dt=>{
+    if(dt>1/40){state.slow++;state.quick=0}else if(dt<1/55){state.quick++;state.slow=0}
+    if(state.slow>20){state.governor=Math.max(.5,state.governor*.85);state.slow=0}
+    else if(state.quick>180&&state.governor<1){state.governor=Math.min(1,state.governor*1.1);state.quick=0}
+  };
+
+  const frame=now=>{
+    raf=0;
+    if(!visible||document.hidden||!R)return;
+    const dt=last?Math.min(.05,(now-last)/1000):1/60;
+    if(last)tune((now-last)/1000);
+    last=now;
+    if(!reduce){
+      state.clock+=dt*.96*S.rotationSpeed;
+      state.intro=Math.min(1,state.intro+dt/INTRO_SECONDS); // the reveal sweep plays the first time the pillar is seen
+    }
+    const engaged=pointer.inside&&!reduce,aim=engaged?pointer.x/view.width-.5:0,follow=1-Math.exp(-dt*2.4);
+    state.spin+=(aim*1.4-state.spin)*follow;
+    state.lean+=(aim*9-state.lean)*follow;
+    state.shift+=(aim*.35*(view.width/view.height)-state.shift)*follow;
+    state.sway+=(state.swayTo-state.sway)*follow;
+    state.touch+=((engaged?1:0)-state.touch)*(1-Math.exp(-dt*3));
+    for(let i=pulses.length-1;i>=0;i--){pulses[i].age+=dt;if(pulses[i].age>PULSE_LIFE*2.2)pulses.splice(i,1)}
+    render();
+    if(reduce)last=0;else raf=requestAnimationFrame(frame);
+  };
+  const wake=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)};
+
+  const resize=()=>{
+    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),ratio=Math.min(devicePixelRatio||1,2);
+    view.width=w;view.height=h;
+    canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
+    if(visible)render();
+    wake();
+  };
+
+  // scroll: opacity (fade in after the hero, fade out over the last screen), scrub + sway, and draw only when seen
+  const hero=document.querySelector('.hero'),opaque=[...document.querySelectorAll('.day')];
+  let heroEnd=0,maxScroll=1,lastY=scrollY;
+  const measure=()=>{
+    heroEnd=hero?hero.offsetTop+hero.offsetHeight:0;
+    maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  };
+  const update=()=>{
+    const y=scrollY,vh=innerHeight;
+    const fadeIn=hero?smooth((vh*.6-(heroEnd-y))/(vh*.5)):1;  // hero bottom moving from 60% to 10% of the screen
+    const fadeOut=smooth((maxScroll-y)/(vh*.9));              // the last ~screen of the page
+    const level=fadeIn*fadeOut;
+    host.style.opacity=(level*S.maxOpacity).toFixed(3);
+    state.swayTo=reduce?0:(y/maxScroll-.5)*S.scrollSway;
+    // nothing to draw while the pillar is faded out or a daylight band fills the whole screen
+    const covered=opaque.some(el=>{const r=el.getBoundingClientRect();return r.top<=0&&r.bottom>=vh});
+    const was=visible;
+    visible=level>.002&&!covered;
+    if(visible&&!was){last=0;wake()}
+  };
+  const onScroll=()=>{
+    const y=scrollY;
+    if(!reduce)state.clock+=clamp(y-lastY,-240,240)*S.scrollFlow;
+    lastY=y;
+    update();
+  };
+
+  const onPointerMove=e=>{pointer.x=e.clientX;pointer.inside=true;wake()};
+  const onPointerDown=e=>{
+    if(reduce||!visible)return;
+    const aspect=view.width/view.height,a=tiltOf();
+    const px=(e.clientX/view.width*2-1)*aspect-state.shift,py=1-(e.clientY/view.height)*2;
+    pulses.push({axis:Math.sin(a)*px+Math.cos(a)*py,age:0});
+    if(pulses.length>3)pulses.shift();
+    wake();
+  };
+
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;R=null});
+  canvas.addEventListener('webglcontextrestored',()=>{build();resize()});
+  build();
+  if(!R){host.remove();return}
+  measure();
+  new ResizeObserver(resize).observe(host);
+  new ResizeObserver(()=>{measure();update()}).observe(document.body);
+  addEventListener('resize',()=>{measure();update()});
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('pointermove',onPointerMove,{passive:true});
+  addEventListener('pointerdown',onPointerDown,{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{pointer.inside=false;wake()});
+  document.addEventListener('visibilitychange',()=>{last=0;wake()});
+  update();
+  resize();
+})();
 </script>
 
 <!-- StrokeText (React Bits) ported to vanilla JS + GSAP: "Hi, I'm Rumman" greeting -->
