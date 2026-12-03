@@ -85,8 +85,9 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 #lightfall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,var(--night)),radial-gradient(ellipse 70% 60% at 50% 62%,rgba(5,6,18,.7),transparent 80%),linear-gradient(180deg,rgba(8,11,36,.35),rgba(8,11,36,.5))}
 .hero > *:not(#lightfall){position:relative;z-index:1}
 /* LightPillar: page-wide background behind everything (script at the end of body).
-   z-index:-1 keeps it under the hero's Lightfall canvas and under the opaque daylight band; JS sets the opacity from scroll */
-#pillar{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0;mix-blend-mode:screen}
+   z-index:-1 keeps it under the hero's Lightfall canvas and under all content; the daylight band's paper sits below it at -2
+   so the pillar shows there too. JS sets the opacity from scroll */
+#pillar{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0}
 #pillar canvas{display:block;width:100%;height:100%}
 .hero-top{text-align:center}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;font-size:.92rem;color:#d6d5e6;background:rgba(14,19,54,.72)}
@@ -147,7 +148,8 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 .facts span{color:var(--muted)}
 
 /* ---------- daylight band ---------- */
-.day{background:var(--paper);color:var(--ink)}
+.day{position:relative;color:var(--ink)}
+.day::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--paper)} /* paper under the LightPillar layer */
 .day h2{color:var(--ink)}
 
 .services{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
@@ -892,10 +894,12 @@ try{
   const gl=canvas&&canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
   if(!gl){if(host)host.remove();return}
 
-  // look: colours from the site theme (Lightfall indigo -> --rose); maxOpacity keeps text readable on top
-  const S={topColor:'#5227FF',bottomColor:'#FF9FFC',intensity:1,rotationSpeed:.3,flow:1,glowAmount:.002,bloom:.5,
+  // look: colours from the site theme (Lightfall indigo -> --rose; --link-day ink on the daylight band)
+  const S={topColor:'#5227FF',bottomColor:'#FF9FFC',lightInk:'#3A2BD8',intensity:1,rotationSpeed:.3,flow:1,glowAmount:.002,bloom:.5,
     pillarWidth:3,pillarHeight:.4,pillarRotation:25,twist:.4,detail:4,noiseIntensity:.5,fade:0,scale:.5,
-    maxOpacity:.45,  // strongest the pillar gets, between hero and page end (higher hurts text contrast)
+    darkStrength:.45, // glow on the dark sections (higher hurts text contrast)
+    lightStrength:.4, // tint on the daylight band (Services, Work)
+    bandFade:220,     // px over which the pillar fades out/in on both sides of a daylight band edge
     scrollFlow:.0012,// how far one scrolled pixel pushes the animation (scrolling up runs it back)
     scrollSway:24};  // degrees the pillar swings from page top to page end
 
@@ -983,6 +987,11 @@ uniform float uBloom;
 uniform float uFade;
 uniform float uReveal;
 uniform float uFlare;
+uniform vec2 uBand;
+uniform float uBandFade;
+uniform float uDark;
+uniform float uLight;
+uniform vec3 uInk;
 uniform vec4 uPulses[3];
 out vec4 outColor;
 
@@ -1061,7 +1070,19 @@ void main() {
     mask *= smootherstep01(uv.x / edge) * smootherstep01((1.0 - uv.x) / edge);
     mask *= smootherstep01(uv.y / edge) * smootherstep01((1.0 - uv.y) / edge);
   }
-  outColor = vec4(result * mask, 1.0);
+  result *= mask;
+
+  // dark sections: glow (premultiplied, so it adds light like a screen blend);
+  // daylight band: an ink tint of the same shape over the paper. Both fade to zero around the band edges.
+  float py = uView.y - gl_FragCoord.y;
+  float inside = step(uBand.x, py) * step(py, uBand.y);
+  float edgeFade = smoothstep(0.0, uBandFade, min(abs(py - uBand.x), abs(py - uBand.y)));
+  float energy = max(result.r, max(result.g, result.b));
+  vec3 hue = result / max(energy, 0.001);
+  vec4 dark = vec4(result, energy) * uDark;
+  float tintA = smoothstep(0.04, 0.9, energy) * uLight;
+  vec4 light = vec4(mix(uInk, hue, 0.45) * tintA, tintA);
+  outColor = mix(dark, light, inside) * edgeFade;
 }`;
 
   const INTRO_SECONDS=2.1,PULSE_LIFE=1.4,MIN_SCALE=.25;
@@ -1070,7 +1091,7 @@ void main() {
   const ease=t=>t*t*t*(t*(t*6-15)+10);
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
   const hexToRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-  const TOP=hexToRGB(S.topColor),BOTTOM=hexToRGB(S.bottomColor);
+  const TOP=hexToRGB(S.topColor),BOTTOM=hexToRGB(S.bottomColor),INK=hexToRGB(S.lightInk);
 
   const compile=(type,src)=>{
     const sh=gl.createShader(type);if(!sh)return null;
@@ -1122,6 +1143,7 @@ void main() {
   const state={clock:0,intro:reduce?1:0,touch:0,spin:0,lean:0,shift:0,sway:0,swayTo:0,governor:1,slow:0,quick:0};
   let raf=0,last=0,visible=false;
 
+  const band=document.querySelector('.day'); // daylight band (Services, Work): drawn as a tint, edges faded
   const tiltOf=()=>((S.pillarRotation+state.lean+state.sway)*Math.PI)/180;
   const render=()=>{
     if(!R)return;
@@ -1176,6 +1198,12 @@ void main() {
     gl.uniform1f(c.uReveal,state.intro>=1?1e4:-span+rise*(span*2+1.2));
     gl.uniform1f(c.uFlare,state.intro>=1?0:(1-rise)*1.3*Math.min(1,state.intro*8));
     gl.uniform4fv(c.uPulses,pulseData);
+    const px=canvas.height/view.height,b=band?band.getBoundingClientRect():null;
+    gl.uniform2f(c.uBand,b?b.top*px:-1e6,b?b.bottom*px:-1e6);
+    gl.uniform1f(c.uBandFade,Math.min(S.bandFade,view.height*.25)*px);
+    gl.uniform1f(c.uDark,S.darkStrength);
+    gl.uniform1f(c.uLight,S.lightStrength);
+    gl.uniform3fv(c.uInk,INK);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
 
@@ -1217,7 +1245,7 @@ void main() {
   };
 
   // scroll: opacity (fade in after the hero, fade out over the last screen), scrub + sway, and draw only when seen
-  const hero=document.querySelector('.hero'),opaque=[...document.querySelectorAll('.day')];
+  const hero=document.querySelector('.hero');
   let heroEnd=0,maxScroll=1,lastY=scrollY;
   const measure=()=>{
     heroEnd=hero?hero.offsetTop+hero.offsetHeight:0;
@@ -1228,12 +1256,10 @@ void main() {
     const fadeIn=hero?smooth((vh*.6-(heroEnd-y))/(vh*.5)):1;  // hero bottom moving from 60% to 10% of the screen
     const fadeOut=smooth((maxScroll-y)/(vh*.9));              // the last ~screen of the page
     const level=fadeIn*fadeOut;
-    host.style.opacity=(level*S.maxOpacity).toFixed(3);
+    host.style.opacity=level.toFixed(3);
     state.swayTo=reduce?0:(y/maxScroll-.5)*S.scrollSway;
-    // nothing to draw while the pillar is faded out or a daylight band fills the whole screen
-    const covered=opaque.some(el=>{const r=el.getBoundingClientRect();return r.top<=0&&r.bottom>=vh});
     const was=visible;
-    visible=level>.002&&!covered;
+    visible=level>.002;
     if(visible&&!was){last=0;wake()}
   };
   const onScroll=()=>{
@@ -1241,6 +1267,7 @@ void main() {
     if(!reduce)state.clock+=clamp(y-lastY,-240,240)*S.scrollFlow;
     lastY=y;
     update();
+    wake(); // reduced motion draws one frame per scroll so the band edges stay in place
   };
 
   const onPointerMove=e=>{pointer.x=e.clientX;pointer.inside=true;wake()};
