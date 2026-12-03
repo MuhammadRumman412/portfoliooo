@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>M. Rumman Mohsin | Web Designer in Rawalpindi</title>
-<meta name="description" content="Websites, cinematic product visuals, reels and social media management for local businesses in Rawalpindi and Islamabad. Free sample site before you decide.">
+<meta name="description" content="Websites, cinematic product visuals, reels, video editing and social media management for local businesses in Rawalpindi and Islamabad. Free sample site before you decide.">
 <meta property="og:title" content="M. Rumman Mohsin | Web Designer in Rawalpindi">
-<meta property="og:description" content="Modern websites, product visuals, reels and social media growth for local businesses. Free sample first.">
+<meta property="og:description" content="Modern websites, product visuals, reels, video editing and social media growth for local businesses. Free sample first.">
 <meta property="og:image" content="img/honey.jpg">
 <meta name="theme-color" content="#080B24">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
@@ -197,6 +197,9 @@ a.frame:hover img{transform:scale(1.03)}
 .reel video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#000;border:1px solid var(--rule);border-radius:14px}
 .reel h4{font:600 1rem/1.3 inherit;margin-top:12px}
 .reel span{display:block;color:var(--muted);font-size:.9rem}
+#editing{scroll-margin-top:92px;margin-bottom:110px}
+.reels.reels-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}
+.reels-note{color:var(--muted);font-size:.85rem;margin-top:22px}
 
 /* ---------- content ---------- */
 .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center}
@@ -281,6 +284,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .head,.featured,.content,.about,.social-intro{grid-template-columns:1fr}
   .offers{grid-template-columns:1fr;gap:48px}
   .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels.reels-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .head{gap:16px;margin-bottom:48px}
   .services{grid-template-columns:1fr 1fr}
   .svc:nth-child(2){border-right:0;margin-right:0}
@@ -297,6 +301,8 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   section{padding:84px 0}
   .nav-links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--night-2);border-bottom:1px solid var(--rule);color:var(--text)}
   .nav-links.open{display:flex}
+  .reels.reels-3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .reels-3 .reel{scroll-snap-align:start}
   .nav-links a{padding:16px;border-top:1px solid var(--rule)}
   .nav-cta{display:none}
   .menu-btn{display:grid;place-items:center;margin-left:auto}
@@ -372,6 +378,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#social">Social media</a>
+      <a href="#editing">Video editing</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
@@ -393,7 +400,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   <div class="hero-hi"><span id="strokeHi" class="stroke-text" role="img" aria-label="Hi, I’m Rumman"></span></div>
   <div class="wrap hero-bottom">
     <h1>Websites that bring local businesses more customers.</h1>
-    <p class="lead">I’m M. Rumman Mohsin, a web designer from Rawalpindi. I build fast, modern websites for cafes, bakeries, salons, gyms and shops, with your menu or services, prices, location and a one-tap WhatsApp button. I also shoot cinematic product visuals, make reels and run your social media so more people find you.</p>
+    <p class="lead">I’m M. Rumman Mohsin, a web designer from Rawalpindi. I build fast, modern websites for cafes, bakeries, salons, gyms and shops, with your menu or services, prices, location and a one-tap WhatsApp button. I also shoot cinematic product visuals, make reels, edit videos and run your social media so more people find you.</p>
     <div class="hero-ctas">
       <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
       <a class="btn btn-line" href="#work">See my work</a>
@@ -455,7 +462,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
       <div class="svc"><h3>Business websites</h3><p>Clean, fast sites that show your menu, services, prices, photos and reviews.</p></div>
       <div class="svc"><h3>WhatsApp ordering</h3><p>One-tap buttons so customers can order, book or ask questions straight on WhatsApp.</p></div>
       <div class="svc"><h3>Google presence</h3><p>Your site linked to Google Maps with location, timings and all your branches.</p></div>
-      <div class="svc"><h3>Social media &amp; reels</h3><p>Cinematic product visuals, reels and full page management to grow your reach.</p><a class="text-link svc-link" href="#social">See social services</a></div>
+      <div class="svc"><h3>Social media, reels &amp; editing</h3><p>Cinematic product visuals, reels, edits of your talking videos and full page management to grow your reach.</p><a class="text-link svc-link" href="#social">See social services</a></div>
     </div>
   </div>
 </section>
@@ -542,6 +549,19 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
         <li class="reel"><video src="reels/chefi-n-juicery.mp4" poster="reels/chefi-n-juicery.jpg" controls playsinline preload="none" width="540" height="960" aria-label="Chefi N Juicery sample reel"></video><h4 translate="no">Chefi N Juicery</h4><span>Juice bar, Bahria Town</span></li>
         <li class="reel"><video src="reels/fitlytics.mp4" poster="reels/fitlytics.jpg" controls playsinline preload="none" width="540" height="960" aria-label="FitLytics Gym sample reel"></video><h4 translate="no">FitLytics Gym</h4><span>Gym, Satellite Town</span></li>
       </ul>
+    </div>
+
+    <div id="editing">
+      <div class="reels-head">
+        <h3 class="proof-h">Video editing</h3>
+        <p>Send me your raw talking video and you get back a finished short: pauses, filler words and retakes cut out, cleaner sound, captions on every word, zooms, B-roll and sound effects. Here is the same one-minute clip edited in three styles.</p>
+      </div>
+      <ul class="reels reels-3">
+        <li class="reel"><video src="reels/edit-bold.mp4" poster="reels/edit-bold.jpg" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the bold style"></video><h4>Bold</h4><span>Big word-by-word captions, punch-in zooms, full-screen B-roll</span></li>
+        <li class="reel"><video src="reels/edit-clean.mp4" poster="reels/edit-clean.jpg" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the clean style"></video><h4>Clean</h4><span>Boxed captions, B-roll cards, progress bar</span></li>
+        <li class="reel"><video src="reels/edit-split.mp4" poster="reels/edit-split.jpg" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the split-screen style"></video><h4>Split screen</h4><span>Topic cards and B-roll on top, speaker below</span></li>
+      </ul>
+      <p class="reels-note">Footage: Taylor Bay Studios on YouTube (CC BY), edited by me. Stock B-roll and sound effects from Mixkit.</p>
     </div>
 
     <div class="content">
