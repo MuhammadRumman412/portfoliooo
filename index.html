@@ -81,7 +81,9 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:104px 0 56px;gap:min(20px,2.2vh)}
-#lightfall{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* faded in by the Lightfall script after its first frame, so the starfall never pops in */
+#lightfall{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+#lightfall.on{opacity:1}
 #lightfall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,var(--night)),radial-gradient(ellipse 70% 60% at 50% 62%,rgba(5,6,18,.7),transparent 80%),linear-gradient(180deg,rgba(8,11,36,.35),rgba(8,11,36,.5))}
 .hero > *:not(#lightfall){position:relative;z-index:1}
 /* LightPillar: page-wide background behind everything (script at the end of body).
@@ -740,7 +742,8 @@ const CFG = {
   colors:['#A6C8FF','#5227FF','#FF9FFC'], backgroundColor:'#0A29FF',
   speed:1, streakCount:1, streakWidth:1.7, streakLength:1, glow:1, density:.4, twinkle:1,
   zoom:2, backgroundGlow:1, opacity:1, mouseStrength:1, mouseRadius:.6, mouseDampening:.15,
-  dpr:.7   // render scale: lower = faster, higher = sharper
+  dpr:.7,  // render scale: lower = faster, higher = sharper
+  introSeconds:4.5  // on page open the stars appear one by one over this long
 };
 const MAX_COLORS=8;
 const hexToRGB=h=>{const c=h.replace('#','').padEnd(6,'0');return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16)/255)};
@@ -781,6 +784,9 @@ uniform float uMouseEnabled;
 uniform float uMouseStrength;
 uniform float uMouseRadius;
 uniform float uLightMode;
+uniform float uIntro;    // seconds since the first frame
+uniform float uIntroDur; // stars are born one by one over this many seconds
+uniform float uBgIn;     // 0 -> 1 fade of the background and pointer glow
 varying vec2 vUv;
 
 vec3 palette(float h){
@@ -812,11 +818,11 @@ void mainImage(out vec4 o,vec2 C){
   vec2 fw=abs(dCx)+abs(dCy);
   C=c0;
   vec2 P=vec2(2.0,1.0)*uv0-(r/r.x)*vec2(0.0,1.0);
-  vec4 O=uLightMode>0.5?vec4(0.0):vec4(uBgColor*90.0*uBgGlow/(1e3*dot(P,P)+6.0),0.0);
+  vec4 O=uLightMode>0.5?vec4(0.0):vec4(uBgColor*90.0*uBgGlow*uBgIn/(1e3*dot(P,P)+6.0),0.0);
   float mGlow=0.0;
   if(uMouseEnabled>0.5){
     vec2 mN=(iMouse+iMouse-r)/r.x; float md=length(uv0-mN);
-    mGlow=exp(-md*md/max(uMouseRadius*uMouseRadius,1e-4))*uMouseStrength;
+    mGlow=exp(-md*md/max(uMouseRadius*uMouseRadius,1e-4))*uMouseStrength*uBgIn;
     O.rgb+=uMouseColor*mGlow*0.25;
   }
   float zr=5e-4*uStreakWidth;
@@ -827,11 +833,17 @@ void mainImage(out vec4 o,vec2 C){
     float jf=float(m)+1.0;
     float ic=fract(sin(dot(vec2(jf,floor(C.x/Y.x+0.5)),vec2(7.0,11.0))*73.0));
     vec2 Pp=C-(T+T*ic)*vec2(0.0,1.0);
-    Pp-=floor(Pp/Y+0.5)*Y;
+    vec2 cell=floor(Pp/Y+0.5);
+    Pp-=cell*Y;
     float h=fract(8663.0*ic);
     vec3 col=palette(h);
     float weight=mix(1.5,1.0+sin(T+7.0*h+4.0),uTwinkle);
     weight*=(1.0+mGlow*2.0);
+    // intro: each star gets its own birth time; sqrt spreads them so a few come first, then the rest fill in
+    vec2 hp=fract(cell*vec2(0.1031,0.1030)+ic);
+    hp+=dot(hp,hp.yx+33.33);
+    float born=uIntroDur*sqrt(fract((hp.x+hp.y)*hp.x));
+    weight*=smoothstep(born,born+0.6,uIntro);
     vec2 inner=vec2(length(max(Pp,vec2(-1.0,0.0))),length(Pp)-zr)-zr;
     vec2 sm=vec2(1.0)-smoothstep(-rr,rr,inner);
     O.rgb+=dot(sm,vec2(exp(tail*Pp.y),3.0))*col*weight;
@@ -858,7 +870,8 @@ try{
     uStreakLength:{value:CFG.streakLength}, uGlow:{value:CFG.glow}, uDensity:{value:CFG.density},
     uTwinkle:{value:CFG.twinkle}, uZoom:{value:CFG.zoom}, uBgGlow:{value:CFG.backgroundGlow},
     uOpacity:{value:CFG.opacity}, uMouseEnabled:{value:1}, uMouseStrength:{value:CFG.mouseStrength},
-    uMouseRadius:{value:CFG.mouseRadius}, uLightMode:{value:0}
+    uMouseRadius:{value:CFG.mouseRadius}, uLightMode:{value:0},
+    uIntro:{value:0}, uIntroDur:{value:CFG.introSeconds}, uBgIn:{value:0}
   };
   const mesh=new Mesh(gl,{geometry:new Triangle(gl),program:new Program(gl,{vertex,fragment,uniforms:u})});
   const resize=()=>{renderer.setSize(container.clientWidth,container.clientHeight);u.iResolution.value=[gl.drawingBufferWidth,gl.drawingBufferHeight,1]};
@@ -867,21 +880,26 @@ try{
   let target=[container.clientWidth*renderer.dpr/2,container.clientHeight*renderer.dpr/2];u.iMouse.value=[...target];
   addEventListener('pointermove',e=>{const r=container.getBoundingClientRect();target=[(e.clientX-r.left)*renderer.dpr,(r.bottom-e.clientY)*renderer.dpr]},{passive:true});
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let last=0,visible=true,lastDraw=0;
-  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(container); // stop drawing once scrolled past the hero
+  let last=0,visible=true,lastDraw=0,t0=0,cap=14,slow=0,introDone=false;
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;lastDraw=0}).observe(container); // stop drawing once scrolled past the hero
   const loop=t=>{
     requestAnimationFrame(loop);
-    if(!visible||document.hidden||t-lastDraw<33)return;  // ~30fps cap
+    if(!visible||document.hidden){lastDraw=0;return}
+    if(lastDraw&&t-lastDraw<cap)return;  // ~60fps, dropped to ~30fps if this machine can't keep up
+    if(!t0){t0=t;requestAnimationFrame(()=>container.classList.add('on'))}
+    if(lastDraw&&cap<30&&t-t0>2500){slow=t-lastDraw>26?slow+1:Math.max(0,slow-1);if(slow>20)cap=31}
     lastDraw=t;
     u.iTime.value=t*.001;
+    const intro=still?1e3:(t-t0)/1000;
+    u.uIntro.value=intro;u.uBgIn.value=Math.min(1,intro/1.8);
+    if(!introDone&&intro>CFG.introSeconds+.6){introDone=true;dispatchEvent(new Event('lightfall-intro-done'))} // other heavy effects wait for this
     const dt=last?(t-last)/1000:0;last=t;
     const f=Math.min(1,1-Math.exp(-dt/CFG.mouseDampening)),c=u.iMouse.value;
     c[0]+=(target[0]-c[0])*f;c[1]+=(target[1]-c[1])*f;
-    if(still&&t>200)return;
+    if(still&&t-t0>200)return;
     renderer.render({scene:mesh});
   };
   requestAnimationFrame(loop);
-  document.body.classList.add('lf-on');
 }catch(err){console.warn('Lightfall unavailable',err)}
 </script>
 
@@ -1260,7 +1278,7 @@ void main() {
     state.swayTo=reduce?0:(y/maxScroll-.5)*S.scrollSway;
     const was=visible;
     visible=level>.002;
-    if(visible&&!was){last=0;wake()}
+    if(visible&&!was){ensure();last=0;wake()}
   };
   const onScroll=()=>{
     const y=scrollY;
@@ -1282,8 +1300,12 @@ void main() {
 
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;R=null});
   canvas.addEventListener('webglcontextrestored',()=>{build();resize()});
-  build();
-  if(!R){host.remove();return}
+  // the pillar's shaders are heavy to compile: do it once it is needed or after the opening starfall, not on page load
+  let tried=false;
+  function ensure(){if(tried)return;tried=true;build();if(!R){host.remove();visible=false}else resize()}
+  const later=()=>(window.requestIdleCallback||setTimeout)(ensure);
+  addEventListener('lightfall-intro-done',later,{once:true});
+  setTimeout(later,12000); // in case the starfall never runs
   measure();
   new ResizeObserver(resize).observe(host);
   new ResizeObserver(()=>{measure();update()}).observe(document.body);
