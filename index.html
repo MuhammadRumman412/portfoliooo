@@ -165,13 +165,25 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 .frame img{width:100%;height:100%;object-fit:cover;object-position:top;padding-top:26px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 a.frame:hover img{transform:scale(1.03)}
 .kind{display:block;color:var(--ink-muted);font-weight:500;margin-bottom:10px}
-.featured{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:center;padding-bottom:72px;margin-bottom:72px;border-bottom:1px solid var(--ink-rule)}
-.featured .frame{aspect-ratio:16/10.5}
-.featured h3{font-size:clamp(2.6rem,4.6vw,3.8rem);margin-bottom:16px}
-.featured p{color:var(--ink-muted);margin-bottom:24px;max-width:42ch}
+/* flagship project: copy on top, live site and demo video side by side */
+.flagship{padding-bottom:72px;margin-bottom:72px;border-bottom:1px solid var(--ink-rule)}
+.flag-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 64px;align-items:start;margin-bottom:44px}
+.flag-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:var(--wa);color:var(--wa-ink);font-size:.85rem;font-weight:600;margin-bottom:18px}
+.flag-tag i{width:7px;height:7px;border-radius:50%;background:#fff}
+.flagship h3{font-size:clamp(2.8rem,5.4vw,4.6rem);margin-bottom:14px}
+.flagship p{color:var(--ink-muted);margin-bottom:24px;max-width:56ch}
+.flag-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+.flag-media{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.flag-media figure{margin:0}
+.flag-media .frame img{height:auto;aspect-ratio:16/9;padding-top:0;margin-top:26px}
+.flag-video{position:relative;border-radius:12px;overflow:hidden;background:#151a45;border:1px solid var(--ink-rule);box-shadow:0 30px 60px -36px rgba(11,16,51,.55)}
+.flag-video .bar{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;color:#c9c8d6;font-size:.75rem;font-weight:600;letter-spacing:.02em}
+.flag-video .bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}
+.flag-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.flag-media figcaption{color:var(--ink-muted);font-size:.9rem;margin-top:12px}
 .features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:32px}
 .features li{padding:10px 0;border-top:1px solid var(--ink-rule);font-weight:500;font-size:.98rem}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .proj .frame{aspect-ratio:16/10;margin-bottom:26px}
 .proj h3{font-size:2.4rem;margin-bottom:10px}
 .proj p{color:var(--ink-muted);margin-bottom:20px;max-width:52ch}
@@ -296,7 +308,10 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .nav-li{display:none}
-  .head,.featured,.content,.about,.social-top{grid-template-columns:1fr}
+  .head,.flag-top,.content,.about,.social-top{grid-template-columns:1fr}
+  .flag-top{margin-bottom:36px}
+  .work-grid{gap:28px}
+  .proj h3{font-size:2rem}
   #editing{display:block}
   #editing .reels-head{margin-bottom:32px;padding-right:0}
   .about{align-items:start}
@@ -312,7 +327,6 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .facts div:nth-child(2){border-right:0}
   .facts div:nth-child(odd){padding-left:0}
   .facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-  .featured{gap:36px}
   .about{gap:48px}
   .portrait{max-width:440px}
 }
@@ -331,7 +345,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .chip{display:none}
   .stack{height:min(280px,44vh)}
   .stack-band{padding-bottom:56px}
-  .services,.work-grid,.features{grid-template-columns:1fr}
+  .services,.work-grid,.features,.flag-media{grid-template-columns:1fr}
   .svc{margin-right:0;border-right:0;padding-right:0}
   .svc:nth-child(n+2){border-top:1px solid var(--ink-rule)}
   .work-grid{gap:56px}
@@ -437,8 +451,8 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
     <div class="stack">
       <div class="chip c1"><i></i>New WhatsApp order</div>
       <div class="chip c2"><i></i>Found on Google Maps</div>
-      <a class="shot s1" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener"><img src="img/honey.jpg" alt="Honey & Flour bakery website" width="1200" height="750" fetchpriority="high"></a>
-      <a class="shot s2" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener"><img src="img/gym.jpg" alt="Life Fitness gym website" width="1200" height="750"></a>
+      <a class="shot s1" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener"><img src="img/climate-plot.jpg" alt="Climate Plot home energy advisor website" width="1200" height="750" fetchpriority="high"></a>
+      <a class="shot s2" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener"><img src="img/honey.jpg" alt="Honey & Flour bakery website" width="1200" height="750"></a>
     </div>
   </div>
 </div>
@@ -467,7 +481,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 </div>
 
 <div class="wrap facts">
-  <div><b><span class="count" data-to="3">3</span></b><span>Live web projects</span></div>
+  <div><b><span class="count" data-to="4">4</span></b><span>Live web projects</span></div>
   <div><b><span class="count" data-to="100" data-suffix="%">100%</span></b><span>Mobile friendly</span></div>
   <div><b>~<span class="count" data-to="7">7</span>&nbsp;days</b><span>Typical delivery</span></div>
   <div><b>Free</b><span>Sample before you pay</span></div>
@@ -493,28 +507,55 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   <div class="wrap">
     <div class="head">
       <h2>Projects I’ve built</h2>
-      <p>Concept sites I designed and built to show what your business could look like online. Click any project to try it live.</p>
+      <p>My biggest build is Climate Plot, a full web app made at a Google Developer Groups hackathon. Below it are concept sites I built to show what your business could look like online. Click any project to try it live.</p>
     </div>
 
-    <article class="featured">
-      <a class="frame" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/honey.jpg" alt="Honey & Flour website screenshot" width="1200" height="750" loading="lazy"></a>
-      <div>
-        <span class="kind">Bakery concept</span>
-        <h3 translate="no">Honey &amp; Flour</h3>
-        <p>A full website for an artisan bakery, built to turn visitors into orders.</p>
-        <ul class="features">
-          <li>Filterable menu</li>
-          <li>Shopping basket</li>
-          <li>Custom cake builder with live pricing</li>
-          <li>Pre-order countdown</li>
-          <li>Chat assistant bubble</li>
-          <li>Fully responsive</li>
-        </ul>
-        <a class="text-link" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <article class="flagship">
+      <div class="flag-top">
+        <div>
+          <span class="flag-tag"><i></i>Featured project</span>
+          <span class="kind">Hackathon build, GDG hackathon at IST Islamabad, December 2026</span>
+          <h3 translate="no">Climate Plot</h3>
+        </div>
+        <div>
+          <p>An AI home energy advisor for Pakistani families. Tell it your city, your house and your budget, and it shows exactly which upgrades keep the house cool and cut the electricity bill the most. Built in a few days with my team, Null pointers.</p>
+          <ul class="features">
+            <li>Gemini chat in English or Urdu</li>
+            <li>Reads your bill from a photo</li>
+            <li>3D house with the real sun path</li>
+            <li>Walk inside solar homes for 5 cities</li>
+            <li>Budget optimiser for upgrades</li>
+            <li>Save and share your plan</li>
+          </ul>
+          <div class="flag-links">
+            <a class="text-link" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            <a class="text-link" href="https://github.com/MuhammadRumman412/Hackathon-26" target="_blank" rel="noopener">Code on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="flag-media">
+        <figure>
+          <a class="frame" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/climate-plot.jpg" alt="Climate Plot home page: a 3D house under the sun's path and a Plan my upgrades button" width="1200" height="750" loading="lazy"></a>
+          <figcaption>The live site. Click it to try the app.</figcaption>
+        </figure>
+        <figure>
+          <div class="flag-video">
+            <div class="bar"><i></i>Demo video</div>
+            <video src="reels/climate-plot-demo.mp4" poster="reels/climate-plot-demo.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Climate Plot demo video"></video>
+          </div>
+          <figcaption>Demo video, 2:41: our skit about the electricity bill, then a walk through the app.</figcaption>
+        </figure>
       </div>
     </article>
 
     <div class="work-grid">
+      <article class="proj">
+        <a class="frame" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/honey.jpg" alt="Honey & Flour website screenshot" width="1200" height="750" loading="lazy"></a>
+        <span class="kind">Bakery concept</span>
+        <h3 translate="no">Honey &amp; Flour</h3>
+        <p>A full website for an artisan bakery, built to turn visitors into orders: filterable menu, shopping basket, a custom cake builder with live pricing and a pre-order countdown.</p>
+        <a class="text-link" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </article>
       <article class="proj">
         <a class="frame" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/gym.jpg" alt="Life Fitness website screenshot" width="1200" height="750" loading="lazy"></a>
         <span class="kind">Gym concept, Rawalpindi</span>
@@ -737,9 +778,9 @@ if(!still)document.querySelectorAll('.count').forEach(c=>cio.observe(c));
 // scroll reveals: headings wipe up, blocks rise in, siblings stagger
 if(document.documentElement.classList.contains('motion')){
   document.querySelectorAll('main h2,#contact h2').forEach(h=>h.classList.add('wipe'));
-  document.querySelectorAll('.head p,.social-intro>*,.svc,.featured>*,.proj,.offer,.reel,.content-copy,.chan,.portrait,.profile,.about-text>p,.ring,#contact p,.contact-ctas,.facts>div').forEach(el=>{
+  document.querySelectorAll('.head p,.social-intro>*,.svc,.flag-top>*,.flag-media>*,.proj,.offer,.reel,.content-copy,.chan,.portrait,.profile,.about-text>p,.ring,#contact p,.contact-ctas,.facts>div').forEach(el=>{
     el.classList.add('rv');
-    const sibs=[...el.parentElement.children].filter(c=>c.matches('.svc,.proj,.offer,.facts>div,.social-intro>*,.featured>*'));
+    const sibs=[...el.parentElement.children].filter(c=>c.matches('.svc,.proj,.offer,.facts>div,.social-intro>*,.flag-top>*,.flag-media>*'));
     const i=sibs.indexOf(el);if(i>0)el.style.setProperty('--d',i*.1+'s');
   });
   const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);e.target.classList.add('in');
@@ -1687,8 +1728,8 @@ void main(){
 })();
 </script>
 <script>
-// one sample reel plays at a time
-document.addEventListener('play',e=>{document.querySelectorAll('.reel video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+// one video plays at a time
+document.addEventListener('play',e=>{document.querySelectorAll('.reel video,.flag-video video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 </script>
 </body>
 </html>
