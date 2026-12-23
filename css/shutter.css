@@ -1,0 +1,55 @@
+/* The one idea of the page: a shop with no website is a shop with its shutter down.
+   Every section reuses this door. Markup:
+   <div class="shutter" data-shutter="enter">
+     <div class="shutter__room">what is behind</div>
+     <div class="shutter__door" aria-hidden="true"><div class="paint">painted words</div></div>
+   </div>
+   --open runs 0 (down) to 1 (up). data-shutter="enter" opens it once it is on screen (js/shutter.js);
+   without JS or with reduced motion those doors simply start open. Set --open inline for a fixed height. */
+@property --open{syntax:"<number>";inherits:true;initial-value:1}
+:root{--slat:44px;--steel:#1b2159;--pull:cubic-bezier(.3,.02,.12,1)} /* --pull: a hard yank that coasts to the top */
+.shutter{position:relative;overflow:hidden;--open:1}
+.motion .shutter[data-shutter=enter]:not(.is-open){--open:0}
+.shutter__room{position:relative;height:100%}
+.shutter__door{position:absolute;inset:0;z-index:2;overflow:hidden;background:var(--steel);transform:translate3d(0,calc(var(--open)*-101%),0)}
+.motion .shutter__door{transition:transform 1.15s var(--pull) var(--wait,0s)}
+/* slats go over the paint, so the lettering looks painted on ribbed steel */
+.shutter__door::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,7,28,.5),transparent 9%,transparent 91%,rgba(5,7,28,.5)),
+    linear-gradient(rgba(166,200,255,.3),rgba(166,200,255,.12) 7%,rgba(166,200,255,.02) 30%,rgba(3,4,20,.1) 58%,rgba(3,4,20,.42) 94%,rgba(3,4,20,.85) 95%) 0 100%/100% var(--slat)}
+/* bottom rail with the pull handle */
+.shutter__door::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--slat)*.5);z-index:1;
+  background:linear-gradient(#050719,#050719) 50% 50%/clamp(56px,9%,130px) 7px no-repeat,linear-gradient(#39418a,#20265f)}
+/* signwriter's lettering: solid face, hard drop shade */
+.paint{font-family:var(--display);font-weight:900;line-height:.92;color:var(--text);text-shadow:.018em .018em 0 var(--wa),.036em .036em 0 var(--wa),.054em .054em 0 var(--wa)}
+.paint [lang=ur],.ur{font-family:"Noto Nastaliq Urdu",serif;font-weight:600;line-height:1.9}
+
+/* ---------- opening scene: the door comes down over the hero, then goes up on daylight ---------- */
+.scene__door{position:relative;display:grid;place-content:center;gap:clamp(4px,1.5vh,18px);min-height:70vh;padding:40px 20px;text-align:center;transform:none}
+.motion .scene__door{transition:none}
+.scene__door .paint{font-size:clamp(3.4rem,min(12.4vw,23vh),13rem);max-width:12ch;margin:0 auto;text-wrap:balance}
+.scene__door .ur{font-size:clamp(1.5rem,3.4vw,3rem);color:var(--rose)}
+.scene__door .rm-mark{display:none}
+.scene__day{display:grid;place-content:center;min-height:70vh;padding:96px 20px 40px;text-align:center;background:var(--paper);color:var(--ink)}
+.scene__day .big{font-family:var(--display);font-weight:900;font-size:clamp(9rem,min(46vw,64vh),44rem);line-height:.9;margin:-.04em 0 .06em}
+.scene__day .ur{font-size:clamp(1.5rem,3.4vw,3rem);color:var(--link-day)}
+.scene__day .who{max-width:44ch;margin-left:39%;text-align:left;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;color:var(--ink-muted)}
+
+.scene.pinned{height:330vh}
+.scene.pinned .scene__pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--night)}
+.scene.pinned .hero,.scene.pinned .scene__day,.scene.pinned .scene__door{position:absolute;inset:0;min-height:0}
+.scene.pinned .hero{height:100svh}
+.scene.pinned .scene__day{visibility:hidden}
+.scene.pinned.opening .scene__day{visibility:visible}
+.scene.pinned.covered .hero,.scene.pinned.opening .hero{visibility:hidden}
+.scene.pinned .scene__door{z-index:3;transform:translate3d(0,-102%,0);will-change:transform}
+/* page load: the door is down with the monogram on it, then it is pulled up on the night sky (CSS only, so it can't get stuck) */
+.scene.pinned.arriving .scene__door{animation:lift 1.25s .4s var(--pull) both}
+.scene.arriving .scene__door>:not(.rm-mark){display:none}
+.scene.arriving .scene__door .rm-mark{display:block;width:clamp(150px,20vw,270px)}
+@keyframes lift{from{transform:none}to{transform:translate3d(0,-102%,0)}}
+@media (max-width:760px){
+  :root{--slat:34px}
+  .scene__door .paint{font-size:min(22vw,12.5vh);max-width:7ch}
+}

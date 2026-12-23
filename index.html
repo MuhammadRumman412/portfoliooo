@@ -80,73 +80,31 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sky),var(--rose))}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:104px 0 56px;gap:min(20px,2.2vh)}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 0 clamp(28px,5vh,56px);gap:clamp(22px,4.5vh,48px)}
 /* faded in by the Lightfall script after its first frame, so the starfall never pops in */
 #lightfall{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 #lightfall.on{opacity:1}
-#lightfall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 70%,var(--night)),radial-gradient(ellipse 70% 60% at 50% 62%,rgba(5,6,18,.7),transparent 80%),linear-gradient(180deg,rgba(8,11,36,.35),rgba(8,11,36,.5))}
+#lightfall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,11,36,.2),rgba(8,11,36,.3) 40%,rgba(8,11,36,.92))}
 .hero > *:not(#lightfall){position:relative;z-index:1}
 /* LightPillar: page-wide background behind everything (script at the end of body).
    z-index:-1 keeps it under the hero's Lightfall canvas and under all content; the daylight band's paper sits below it at -2
    so the pillar shows there too. JS sets the opacity from scroll */
 #pillar{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0}
 #pillar canvas{display:block;width:100%;height:100%}
-.hero-top{text-align:center}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;font-size:.92rem;color:#d6d5e6;background:rgba(14,19,54,.72)}
+.free{display:flex;align-items:center;gap:12px;color:#c9c8d6;font-size:.98rem}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--wa-hi);box-shadow:0 0 0 4px rgba(124,58,237,.3)}
-.hero-hi{position:relative;flex:1 1 auto;min-height:190px;width:min(1180px,calc(100% - 32px));margin:0 auto}
-.stroke-text{position:absolute;inset:0;display:block;line-height:0}
-.stroke-text__svg{display:block;width:100%;height:100%}
+.hero-hi{width:calc(100% - clamp(32px,4.4vw,80px));margin:auto auto 0}
+.stroke-text{display:grid;gap:22px;line-height:0}
+.stroke-text__svg{display:block;width:100%;height:auto;overflow:visible}
 .stroke-text__stroke,.stroke-text__fill{user-select:none}
-.hero-bottom{text-align:center}
-.hero h1{font-size:clamp(2rem,min(4.4vw,6.4vh),3.6rem);font-weight:700;max-width:20ch;margin:0 auto min(18px,2vh);text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.hero .lead{color:#c9c8d6;max-width:58ch;margin:0 auto min(28px,3vh);font-size:clamp(1rem,2.1vh,1.15rem);text-shadow:0 1px 12px rgba(0,0,0,.9)}
-.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-bottom{width:calc(100% - clamp(32px,4.4vw,80px));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.hero h1{font-size:clamp(2.3rem,min(5vw,9vh),4.8rem);font-weight:700;max-width:17ch}
+.hero .lead{color:#d6d5e6;max-width:52ch;margin-bottom:clamp(18px,3vh,28px);font-size:clamp(1rem,2.1vh,1.15rem)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 
-/* screenshots */
-.stack-band{padding:8px 0 88px}
-.stack{position:relative;max-width:720px;margin:0 auto;height:min(420px,54vh)}
-.shot{position:absolute;border-radius:12px;overflow:hidden;background:var(--night-2);border:1px solid var(--rule);box-shadow:0 40px 70px -30px rgba(0,0,0,.9);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.shot img{margin-top:26px}
-.s1{width:86%;right:0;top:0;transform:rotate(2deg)}
-.s2{width:70%;left:0;bottom:6px;transform:rotate(-4deg)}
-.stack:hover .s1{transform:rotate(0) translateY(-8px)}
-.stack:hover .s2{transform:rotate(0) translateY(6px)}
-.shot::before,.frame::before{content:"";position:absolute;top:0;left:0;right:0;height:26px;z-index:2;background:#151a45;
+.frame::before{content:"";position:absolute;top:0;left:0;right:0;height:26px;z-index:2;background:#151a45;
   background-image:radial-gradient(circle,#ff5f57 3.5px,transparent 4px),radial-gradient(circle,#febc2e 3.5px,transparent 4px),radial-gradient(circle,#28c840 3.5px,transparent 4px);
   background-repeat:no-repeat;background-size:10px 10px;background-position:12px 8px,28px 8px,44px 8px}
-.chip{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:.85rem;font-weight:600;background:rgba(14,19,54,.92);border:1px solid var(--rule);box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--wa-hi)}
-.chip.c1{left:-18px;top:44px}
-.chip.c2{right:-8px;bottom:72px}
-.chip.c2 i{background:var(--sky)}
-
-/* ---------- signboard strip ---------- */
-.signs{overflow:hidden;border-block:1px solid var(--rule);background:var(--night-2)}
-.signs::before,.signs::after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:1;pointer-events:none}
-.signs::before{left:0;background:linear-gradient(90deg,var(--night-2),transparent)}
-.signs::after{right:0;background:linear-gradient(-90deg,var(--night-2) 40%,transparent)}
-.signs-track{display:flex;width:max-content;animation:scroll 40s linear infinite}
-.signs{position:relative}
-.signs:hover .signs-track,.signs.paused .signs-track{animation-play-state:paused}
-.signs-toggle{position:absolute;right:12px;top:50%;translate:0 -50%;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--night);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:color .2s,border-color .2s}
-.signs-toggle:hover{color:var(--text);border-color:var(--muted)}
-.signs-toggle svg{width:16px;height:16px}
-.signs-toggle .i-play,.signs.paused .signs-toggle .i-pause{display:none}
-.signs.paused .signs-toggle .i-play{display:block}
-.sign{display:flex;align-items:center;gap:18px;padding:18px 40px;border-right:1px solid var(--rule);white-space:nowrap}
-.sign b{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--text)}
-.sign span{font-family:"Noto Nastaliq Urdu",serif;font-size:1.15rem;line-height:2;color:var(--rose)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* ---------- facts ---------- */
-.facts{display:grid;grid-template-columns:repeat(3,1fr)}
-.facts div{padding:36px 24px 34px;border-right:1px solid var(--rule)}
-.facts div:first-child{padding-left:0}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;margin-bottom:6px}
-.facts span{color:var(--muted)}
-
 /* ---------- daylight band ---------- */
 .day{position:relative;color:var(--ink)}
 .day::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--paper)} /* paper under the LightPillar layer */
@@ -321,10 +279,6 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .services{grid-template-columns:1fr 1fr}
   .svc:nth-child(2){border-right:0;margin-right:0}
   .svc:nth-child(n+3){border-top:1px solid var(--ink-rule)}
-  .facts{grid-template-columns:1fr 1fr}
-  .facts div:nth-child(2){border-right:0}
-  .facts div:nth-child(odd){padding-left:0}
-  .facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
   .about{gap:48px}
   .portrait{max-width:440px}
 }
@@ -338,11 +292,8 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .nav-cta{display:none}
   .menu-btn{display:grid;place-items:center;margin-left:auto}
   .nav-end{margin-left:0}
-  .hero{padding-top:96px}
-  .hero-hi{min-height:150px}
-  .chip{display:none}
-  .stack{height:min(280px,44vh)}
-  .stack-band{padding-bottom:56px}
+  .hero-bottom{grid-template-columns:1fr}
+  .free{padding-right:72px} /* clear of the floating WhatsApp button */
   .services,.work-grid,.features,.flag-media{grid-template-columns:1fr}
   .svc{margin-right:0;border-right:0;padding-right:0}
   .svc:nth-child(n+2){border-top:1px solid var(--ink-rule)}
@@ -351,9 +302,6 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   .steps::before{top:32px;bottom:32px;left:32px;right:auto;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--sky) 0 6px,transparent 6px 12px)}
   .steps li{padding-left:88px}
   .steps li::before{position:absolute;left:0;top:0;margin:0}
-  .facts b{font-size:2.4rem}
-  .facts div{padding:24px 16px}
-  .sign b{font-size:1.6rem}
   .ring{grid-template-columns:1fr}
   .ring-nums{grid-row:auto}
   .btn-big{padding:18px 26px;font-size:1.05rem}
@@ -362,26 +310,13 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 }
 /* ===== motion (only when .motion is set, i.e. reduced motion is off) ===== */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-@keyframes pop{from{opacity:0;scale:.85}}
-@keyframes float{50%{translate:0 -12px}}
 /* hero: one orchestrated entrance while the greeting draws */
-.motion .hero-top{animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
-.motion .hero h1{animation:rise .9s .55s cubic-bezier(.2,.8,.2,1) both}
-.motion .hero .lead{animation:rise .9s .7s cubic-bezier(.2,.8,.2,1) both}
-.motion .hero-ctas{animation:rise .9s .85s cubic-bezier(.2,.8,.2,1) both}
-.motion .stack{animation:rise 1.1s 1.1s cubic-bezier(.2,.8,.2,1) both}
-.motion .s1{animation:float 7s 2.2s ease-in-out infinite}
-.motion .s2{animation:float 7s 5.7s ease-in-out infinite}
-.motion .chip.c1{animation:pop .6s 2s cubic-bezier(.3,1.5,.5,1) both,float 6s 2.6s ease-in-out infinite}
-.motion .chip.c2{animation:pop .6s 2.4s cubic-bezier(.3,1.5,.5,1) both,float 6s 3.6s ease-in-out infinite}
-.stack-band .wrap{will-change:translate}
+.motion .hero h1{animation:rise .9s 1.1s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero .lead{animation:rise .9s 1.25s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero-ctas,.motion .hero .free{animation:rise .9s 1.4s cubic-bezier(.2,.8,.2,1) both}
 /* scroll reveals */
-.motion .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.motion .rv.in{opacity:1;transform:none}
 .motion h2.wipe{clip-path:inset(0 0 100% 0);transform:translateY(.25em);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .motion h2.wipe.in{clip-path:inset(-20% -5% -25% -5%);transform:none}
-.motion .offer::before{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .25s)}
-.motion .offer.in::before{transform:none}
 /* process: line draws, then each step lights up in order */
 .motion .steps::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .2s}
 .motion .steps.in::before{transform:none}
@@ -399,6 +334,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="css/shutter.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -425,63 +361,38 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 <div id="progress"></div>
 <div id="pillar" aria-hidden="true"><canvas></canvas></div>
 
+<div class="scene arriving" id="scene">
+<script>if(document.documentElement.classList.contains('motion')&&innerHeight>=600)scene.classList.add('pinned')</script>
+<div class="scene__pin">
 <header class="hero">
   <div id="lightfall" aria-hidden="true"></div>
-  <div class="wrap hero-top">
-    <div class="badge"><i class="dot"></i>Taking new clients in Rawalpindi &amp; Islamabad</div>
-  </div>
   <div class="hero-hi"><span id="strokeHi" class="stroke-text" role="img" aria-label="Hi, I’m Rumman"></span></div>
   <div class="wrap hero-bottom">
     <h1>Websites that bring local businesses more customers.</h1>
-    <p class="lead">I’m M. Rumman Mohsin, a web designer from Rawalpindi. I build fast, modern websites for cafes, bakeries, salons, gyms and shops, with your menu or services, prices, location and a one-tap WhatsApp button. I also shoot cinematic product visuals, make reels, edit videos and run your social media so more people find you.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
-      <a class="btn btn-line" href="#work">See my work</a>
+    <div>
+      <p class="lead">I’m a web designer and video editor from Rawalpindi. I build fast websites for cafes, bakeries, salons, gyms and shops, then make the reels that send people to them.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+        <a class="btn btn-line" href="#work">See my work</a>
+      </div>
+      <p class="free"><i class="dot"></i>Taking new clients in Rawalpindi &amp; Islamabad</p>
     </div>
   </div>
 </header>
+<div class="scene__day">
+  <p class="ur" lang="ur" dir="rtl">دکان کھلی ہے</p>
+  <p class="big">Open</p>
+  <p class="who">For cafes, bakeries, salons, gyms, restaurants, clinics, boutiques and shops.</p>
+</div>
+<div class="shutter__door scene__door">
+  <i class="rm-mark" aria-hidden="true"></i>
+  <p class="paint">If they can’t find you online, you’re closed.</p>
+  <p class="ur" lang="ur" dir="rtl">دکان بند ہے</p>
+</div>
+</div>
+</div>
 
 <main id="main" tabindex="-1">
-<div class="stack-band">
-  <div class="wrap">
-    <div class="stack">
-      <div class="chip c1"><i></i>New WhatsApp order</div>
-      <div class="chip c2"><i></i>Found on Google Maps</div>
-      <a class="shot s1" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener"><img src="img/climate-plot.jpg" alt="Climate Plot home energy advisor website" width="1200" height="750" fetchpriority="high"></a>
-      <a class="shot s2" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener"><img src="img/honey.jpg" alt="Honey & Flour bakery website" width="1200" height="750"></a>
-    </div>
-  </div>
-</div>
-
-<div class="signs" id="signs">
-  <p class="sr-only">Businesses I build for: cafes, bakeries, salons, gyms, restaurants, clinics, boutiques and shops.</p>
-  <button class="signs-toggle" type="button" aria-label="Pause scrolling list" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
-  <div class="signs-track" aria-hidden="true">
-    <div class="sign"><b>Cafes</b><span lang="ur" dir="rtl">کیفے</span></div>
-    <div class="sign"><b>Bakeries</b><span lang="ur" dir="rtl">بیکری</span></div>
-    <div class="sign"><b>Salons</b><span lang="ur" dir="rtl">سیلون</span></div>
-    <div class="sign"><b>Gyms</b><span lang="ur" dir="rtl">جم</span></div>
-    <div class="sign"><b>Restaurants</b><span lang="ur" dir="rtl">ریسٹورنٹ</span></div>
-    <div class="sign"><b>Clinics</b><span lang="ur" dir="rtl">کلینک</span></div>
-    <div class="sign"><b>Boutiques</b><span lang="ur" dir="rtl">بوتیک</span></div>
-    <div class="sign"><b>Shops</b><span lang="ur" dir="rtl">دکان</span></div>
-    <div class="sign"><b>Cafes</b><span lang="ur" dir="rtl">کیفے</span></div>
-    <div class="sign"><b>Bakeries</b><span lang="ur" dir="rtl">بیکری</span></div>
-    <div class="sign"><b>Salons</b><span lang="ur" dir="rtl">سیلون</span></div>
-    <div class="sign"><b>Gyms</b><span lang="ur" dir="rtl">جم</span></div>
-    <div class="sign"><b>Restaurants</b><span lang="ur" dir="rtl">ریسٹورنٹ</span></div>
-    <div class="sign"><b>Clinics</b><span lang="ur" dir="rtl">کلینک</span></div>
-    <div class="sign"><b>Boutiques</b><span lang="ur" dir="rtl">بوتیک</span></div>
-    <div class="sign"><b>Shops</b><span lang="ur" dir="rtl">دکان</span></div>
-  </div>
-</div>
-
-<div class="wrap facts">
-  <div><b><span class="count" data-to="4">4</span></b><span>Live web projects</span></div>
-  <div><b><span class="count" data-to="100" data-suffix="%">100%</span></b><span>Mobile friendly</span></div>
-  <div><b>~<span class="count" data-to="7">7</span>&nbsp;days</b><span>Typical delivery</span></div>
-</div>
-
 <div class="day">
 <section id="services">
   <div class="wrap">
@@ -752,17 +663,13 @@ const setMenu=o=>{links.classList.toggle('open',o);menuBtn.setAttribute('aria-ex
 menuBtn.onclick=()=>setMenu(!links.classList.contains('open'));
 links.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);menuBtn.focus()}});
-// pause control for the signboard strip
-const signs=document.getElementById('signs'),signsBtn=signs.querySelector('.signs-toggle');
-signsBtn.onclick=()=>{const p=signs.classList.toggle('paused');signsBtn.setAttribute('aria-pressed',p);signsBtn.setAttribute('aria-label',p?'Play scrolling list':'Pause scrolling list')};
 // scroll progress + nav background
-const bar=document.getElementById('progress'),stackWrap=document.querySelector('.stack-band .wrap');
+const bar=document.getElementById('progress');
 let maxScroll=1,ticking=false;
 const measure=()=>maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
 measure();addEventListener('resize',measure);addEventListener('load',measure);
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
   nav.classList.toggle('scrolled',scrollY>20);
-  if(stackWrap&&!still&&scrollY<innerHeight*1.6)stackWrap.style.translate=`0 ${(scrollY*-.08).toFixed(1)}px`;
   bar.style.transform=`scaleX(${Math.min(1,scrollY/maxScroll)})`;ticking=false})},{passive:true});
 // count-up
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -770,17 +677,9 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   const to=+e.target.dataset.to,suf=e.target.dataset.suffix||'',t0=performance.now();
   (function f(t){const p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 if(!still)document.querySelectorAll('.count').forEach(c=>cio.observe(c));
-// scroll reveals: headings wipe up, blocks rise in, siblings stagger
+// scroll reveals: headings wipe up
 if(document.documentElement.classList.contains('motion')){
   document.querySelectorAll('main h2,#contact h2').forEach(h=>h.classList.add('wipe'));
-  document.querySelectorAll('.head p,.social-intro>*,.svc,.flag-top>*,.flag-media>*,.proj,.offer,.reel,.content-copy,.chan,.portrait,.profile,.about-text>p,.ring,#contact p,.contact-ctas,.facts>div').forEach(el=>{
-    el.classList.add('rv');
-    const sibs=[...el.parentElement.children].filter(c=>c.matches('.svc,.proj,.offer,.facts>div,.social-intro>*,.flag-top>*,.flag-media>*'));
-    const i=sibs.indexOf(el);if(i>0)el.style.setProperty('--d',i*.1+'s');
-  });
-  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);e.target.classList.add('in');
-    setTimeout(()=>e.target.style.removeProperty('--d'),1600)}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
-  document.querySelectorAll('.rv,.steps').forEach(el=>rio.observe(el));
   // a clipped heading has no visible area for the observer, so watch its parent instead
   document.querySelectorAll('.wipe').forEach(h=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){h.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -5% 0px'});o.observe(h.parentElement)});
 }
@@ -909,6 +808,7 @@ void main(){vec4 color;mainImage(color,vUv*iResolution.xy);gl_FragColor=color;}
 
 try{
   const container=document.getElementById('lightfall');
+  const scene=document.getElementById('scene'),covered=()=>scene.classList.contains('covered'); // the shutter is down over the stars
   const renderer=new Renderer({dpr:CFG.dpr,alpha:true,antialias:true});
   const gl=renderer.gl, canvas=gl.canvas;
   canvas.style.cssText='width:100%;height:100%;display:block';
@@ -936,7 +836,7 @@ try{
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;lastDraw=0}).observe(container); // stop drawing once scrolled past the hero
   const loop=t=>{
     requestAnimationFrame(loop);
-    if(!visible||document.hidden){lastDraw=0;return}
+    if(!visible||document.hidden||covered()){lastDraw=0;return}
     if(lastDraw&&t-lastDraw<cap)return;  // ~60fps, dropped to ~30fps if this machine can't keep up
     if(!t0){t0=t;requestAnimationFrame(()=>container.classList.add('on'))}
     if(lastDraw&&cap<30&&t-t0>2500){slow=t-lastDraw>26?slow+1:Math.max(0,slow-1);if(slow>20)cap=31}
@@ -1315,7 +1215,7 @@ void main() {
   };
 
   // scroll: opacity (fade in after the hero, fade out over the last screen), scrub + sway, and draw only when seen
-  const hero=document.querySelector('.hero');
+  const hero=document.getElementById('scene');
   let heroEnd=0,maxScroll=1,lastY=scrollY;
   const measure=()=>{
     heroEnd=hero?hero.offsetTop+hero.offsetHeight:0;
@@ -1377,40 +1277,39 @@ void main() {
 <script>
 (function(){
   const root=document.getElementById('strokeHi');if(!root||!window.gsap)return;
-  const O={text:'Hi, I’m Rumman',strokeColor:'#A6C8FF',fillColor:'#F3F1FF',strokeWidth:1.6,drawDuration:1.8,fillDelay:.15,stagger:.06,
+  const O={lines:innerWidth<760?['Hi, I’m','Rumman']:['Hi, I’m Rumman'],strokeColor:'#A6C8FF',fillColor:'#F3F1FF',strokeWidth:1.6,drawDuration:1.8,fillDelay:.15,stagger:.06,
     ease:'power2.out',fontSize:160,fontWeight:900,letterSpacing:1,family:'"Big Shoulders Display",Impact,sans-serif'};
   const NS='http://www.w3.org/2000/svg',mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
-  const chars=Array.from(O.text),dash=Math.max(O.fontSize*7,200);
+  const dash=Math.max(O.fontSize*7,200),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css=`font-size:${O.fontSize}px;font-weight:${O.fontWeight};letter-spacing:${O.letterSpacing}px;font-family:${O.family}`;
-  const svg=mk('svg',{class:'stroke-text__svg',viewBox:`0 ${-O.fontSize} 600 ${O.fontSize*1.3}`,preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
-  const clip=mk('clipPath',{id:'strokeHiWipe',clipPathUnits:'userSpaceOnUse'}),rect=mk('rect',{x:0,y:0,width:0,height:0});
-  clip.appendChild(rect);const defs=mk('defs',{});defs.appendChild(clip);svg.appendChild(defs);
-  const strokeT=mk('text',{class:'stroke-text__stroke',x:0,y:0,fill:'none',stroke:O.strokeColor,'stroke-width':O.strokeWidth,'stroke-linejoin':'round','stroke-linecap':'round',style:css});
-  const fillT=mk('text',{class:'stroke-text__fill',x:0,y:0,fill:O.fillColor,stroke:'none',style:css,'clip-path':'url(#strokeHiWipe)'});
-  chars.forEach(c=>{
-    const a=mk('tspan',{'data-stroke-char':''});a.textContent=c;strokeT.appendChild(a);
-    const b=mk('tspan',{'data-fill-char':''});b.textContent=c;fillT.appendChild(b);
-  });
-  svg.append(strokeT,fillT);root.appendChild(svg);
-
-  const strokes=[...strokeT.children];
-  gsap.set(strokes,{strokeDasharray:dash,strokeDashoffset:dash});
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const run=()=>{
-    let bb;try{bb=strokeT.getBBox()}catch(e){return}
-    if(!bb||!bb.width)return;
-    const pad=Math.max(O.strokeWidth,O.fontSize*.06);
-    const box={x:bb.x-pad,y:bb.y-pad,width:bb.width+pad*2,height:bb.height+pad*2};
-    svg.setAttribute('viewBox',`${box.x} ${box.y} ${box.width} ${box.height}`);
-    rect.setAttribute('x',box.x);rect.setAttribute('y',box.y);rect.setAttribute('height',box.height);
-    if(still){gsap.set(strokes,{strokeDashoffset:0});rect.setAttribute('width',box.width);return}
-    rect.setAttribute('width',0);
-    const tl=gsap.timeline();
-    tl.to(strokes,{strokeDashoffset:0,duration:O.drawDuration,ease:O.ease,stagger:O.stagger},0);
-    tl.to(rect,{attr:{width:box.width},duration:Math.max(.4,O.drawDuration*.5),ease:'power2.inOut'},O.drawDuration+O.fillDelay);
+  const line=(text,n)=>{
+    const svg=mk('svg',{class:'stroke-text__svg',viewBox:`0 ${-O.fontSize} 600 ${O.fontSize*1.3}`,'aria-hidden':'true'});
+    const clip=mk('clipPath',{id:'strokeHiWipe'+n,clipPathUnits:'userSpaceOnUse'}),rect=mk('rect',{x:0,y:0,width:0,height:0});
+    clip.appendChild(rect);const defs=mk('defs',{});defs.appendChild(clip);svg.appendChild(defs);
+    const strokeT=mk('text',{class:'stroke-text__stroke',x:0,y:0,fill:'none',stroke:O.strokeColor,'stroke-width':O.strokeWidth,'stroke-linejoin':'round','stroke-linecap':'round',style:css});
+    const fillT=mk('text',{class:'stroke-text__fill',x:0,y:0,fill:O.fillColor,stroke:'none',style:css,'clip-path':`url(#strokeHiWipe${n})`});
+    Array.from(text).forEach(c=>{
+      const a=mk('tspan',{});a.textContent=c;strokeT.appendChild(a);
+      const b=mk('tspan',{});b.textContent=c;fillT.appendChild(b);
+    });
+    svg.append(strokeT,fillT);root.appendChild(svg);
+    const strokes=[...strokeT.children];
+    gsap.set(strokes,{strokeDasharray:dash,strokeDashoffset:dash});
+    return ()=>{
+      let bb;try{bb=strokeT.getBBox()}catch(e){return}
+      if(!bb||!bb.width)return;
+      // crop to the capitals: cap height is .8em in Big Shoulders, nothing in the greeting hangs below the line
+      const x=bb.x,w=bb.width,top=-O.fontSize*.81,hgt=O.fontSize*.83;
+      svg.setAttribute('viewBox',`${x} ${top} ${w} ${hgt}`);
+      rect.setAttribute('x',x-4);rect.setAttribute('y',top-10);rect.setAttribute('height',hgt+40);
+      if(still){gsap.set(strokes,{strokeDashoffset:0});rect.setAttribute('width',w+8);return}
+      const tl=gsap.timeline({delay:.5+n*.15}); // after the door has started to lift
+      tl.to(strokes,{strokeDashoffset:0,duration:O.drawDuration,ease:O.ease,stagger:O.stagger},0);
+      tl.to(rect,{attr:{width:w+8},duration:Math.max(.4,O.drawDuration*.5),ease:'power2.inOut'},O.drawDuration*.75);
+    };
   };
-  (document.fonts&&document.fonts.load?document.fonts.load(`${O.fontWeight} 64px "Big Shoulders Display"`).catch(()=>{}):Promise.resolve()).then(()=>document.fonts?document.fonts.ready:0).then(run);
+  const starts=O.lines.map(line);
+  (document.fonts&&document.fonts.load?document.fonts.load(`${O.fontWeight} 64px "Big Shoulders Display"`).catch(()=>{}):Promise.resolve()).then(()=>document.fonts?document.fonts.ready:0).then(()=>starts.forEach(f=>f()));
 })();
 </script>
 
@@ -1726,5 +1625,6 @@ void main(){
 // one video plays at a time
 document.addEventListener('play',e=>{document.querySelectorAll('.reel video,.flag-video video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 </script>
+<script src="js/shutter.js"></script>
 </body>
 </html>
