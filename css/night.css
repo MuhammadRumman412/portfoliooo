@@ -1,0 +1,189 @@
+/* The street after dark: #social (light-box signs, reel windows, the three-cut screen, the billboard) and #about.
+   Lights: .lights is switched on once by js/windows.js (class .lit). Without .motion everything is simply lit. */
+#social,#about{--soft:#D3D5EE;--wall:#0A0E2D;--frame:#262D6B;--unlit:#11163F}
+/* the veil keeps body text at AA where the light pillar burns brightest behind it; it ends at the pavement */
+#social{--veil:rgba(8,11,36,.32);--ground:clamp(72px,8vw,130px);position:relative;padding:clamp(88px,11vw,176px) 0 0;overflow:hidden;overflow:clip;background:linear-gradient(var(--veil),var(--veil)) 0 0/100% calc(100% - var(--ground)) no-repeat}
+#social::after{content:"";display:block;height:14px;margin-bottom:var(--ground);background:var(--frame)} /* the pavement the billboard stands on */
+#social p,#about p{color:var(--soft)}
+#social h3{font-weight:900;line-height:.9}
+
+/* a tube warming up: it catches, drops once, then holds */
+@keyframes warm-up{0%{opacity:.9}22%{opacity:.3}34%{opacity:.8}100%{opacity:0}}
+.motion .lights:not(.lit) .shade{opacity:.9}
+.motion .lights.lit .shade{animation:warm-up .75s calc(var(--i,0)*.38s) both}
+.shade{position:absolute;inset:0;z-index:2;background:#050719;opacity:0;pointer-events:none}
+
+/* ---------- headline ---------- */
+.feed h2{font-weight:900;font-size:clamp(3.5rem,11.2vw,12.5rem);line-height:.86}
+.feed__intro{display:grid;justify-items:start;gap:30px;margin:clamp(28px,4vw,64px) 0 clamp(72px,9vw,150px) 39%;max-width:35rem}
+.feed__intro p{font-size:clamp(1.1rem,1.5vw,1.35rem)}
+
+/* ---------- three light-box signs, each running off one side of the street ---------- */
+.lightboxes{list-style:none;display:grid;gap:clamp(12px,1.3vw,22px)}
+.lightbox{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px clamp(24px,4vw,72px);align-items:center;
+  padding:clamp(22px,2.6vw,42px) clamp(22px,3.4vw,60px);background:var(--face);border-bottom:clamp(8px,.9vw,14px) solid var(--lip);color:var(--ink)}
+.lightbox:nth-child(1){--face:var(--paper);--lip:#7C89D6;margin-right:11%;padding-left:var(--edge)}
+.lightbox:nth-child(2){--face:var(--rose);--lip:#B45BC0;margin-left:19%;padding-right:var(--edge)}
+.lightbox:nth-child(3){--face:var(--sky);--lip:#5F88CF;margin-right:5%;padding-left:var(--edge)}
+.lightbox .shade{inset:0 0 calc(clamp(8px,.9vw,14px)*-1)}
+.lightbox h3{font-size:clamp(3.2rem,8.3vw,9.4rem);line-height:.84}
+#social .lightbox p{color:var(--ink);font-weight:600;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.4;margin-bottom:10px}
+.lightbox ul{list-style:none;font-size:1rem;line-height:1.55}
+
+/* ---------- the building: four reels in lit windows ---------- */
+#reels{scroll-margin-top:76px;margin-top:clamp(88px,10vw,170px);background:var(--wall);border-top:14px solid var(--frame);padding-bottom:clamp(64px,7vw,120px)}
+/* top floor, nobody in */
+.block__top{height:clamp(64px,8vw,130px);margin-bottom:clamp(40px,5vw,84px);border-bottom:6px solid #161C4E;
+  background:repeating-linear-gradient(90deg,transparent 0 2.2vw,var(--unlit) 2.2vw 8.6vw,transparent 8.6vw 10.8vw) 0 100%/100% 74% no-repeat}
+.block__head{display:grid;grid-template-columns:39% minmax(0,37rem);align-items:end;margin-bottom:clamp(40px,5vw,80px)}
+.block__head h3{font-size:clamp(3rem,6.6vw,7.4rem)}
+.panes{list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(16px,2vw,36px)}
+.pane{position:relative}
+.pane:nth-child(1){width:25%}
+.pane:nth-child(2){width:17%}
+.pane:nth-child(3){width:20%;margin-top:3vw}
+.pane:nth-child(4){width:28%}
+/* unlit neighbours fill the wall around the lit ones */
+.pane::before,.pane::after{--bar:linear-gradient(var(--wall),var(--wall));background:var(--bar) 50% 0/5px 100% no-repeat,var(--bar) 0 34%/100% 5px no-repeat,linear-gradient(#070A22,var(--unlit) 40%);border-bottom:6px solid #1C2358}
+.pane:nth-child(2)::before,.pane:nth-child(4)::before{content:"";display:block;height:12vw;margin-bottom:clamp(24px,2.8vw,46px)}
+.pane:nth-child(4)::before{height:7vw}
+.pane:nth-child(1)::after,.pane:nth-child(3)::after{content:"";display:block;height:7vw;margin-top:clamp(24px,2.8vw,46px)}
+.pane:nth-child(3)::after{height:11vw}
+.win{position:relative;aspect-ratio:9/16;background:#000;box-shadow:0 0 0 2px var(--paper),0 0 0 clamp(6px,.6vw,10px) var(--frame)}
+.win::after{content:"";position:absolute;left:-5%;right:-5%;top:calc(100% + clamp(5px,.55vw,9px));height:clamp(9px,.9vw,15px);background:#3A438F} /* sill */
+.win video{display:block;width:100%;height:100%;object-fit:cover}
+.win::before{content:"";position:absolute;inset:0;z-index:2;background:#050719;opacity:0;pointer-events:none;transition:opacity .35s} /* dims while a neighbour plays */
+.win__play{position:absolute;inset:0;z-index:3;display:grid;place-items:end start;padding:clamp(10px,1vw,18px);width:100%;border:0;background:none;color:#fff;cursor:pointer}
+.win__play svg{width:clamp(52px,4.6vw,72px);height:auto;aspect-ratio:1;padding:clamp(14px,1.25vw,20px);background:var(--wa);transition:background .2s,transform .2s}
+.win__play:hover svg{background:var(--wa-hi);transform:scale(1.08)}
+.win__play:focus-visible{outline-offset:12px}
+.pane.open .win__play{display:none}
+.block.playing .pane:not(.on) .win::before{opacity:.76}
+.pane h4{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.3vw,2.5rem);line-height:1;margin-top:clamp(28px,2.6vw,42px)}
+.pane p{font-size:1rem;line-height:1.4;margin-top:6px}
+.credit{font-size:.9rem;margin-top:clamp(36px,4vw,64px)}
+#social .credit{color:var(--muted)}
+
+/* ---------- one clip, three cuts ---------- */
+#editing{scroll-margin-top:40px;padding:clamp(72px,6vw,96px) 0 clamp(88px,10vw,170px);background:var(--night)}
+.cuts{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:clamp(32px,5vw,96px)}
+.cuts__head h3{font-size:clamp(2.6rem,4.4vw,4.8rem)}
+.cuts__head p{max-width:35rem;margin-top:18px;font-size:clamp(1.05rem,1.25vw,1.2rem)}
+.cuts__pick{border:0;min-width:0;align-self:center;margin:clamp(24px,4vh,60px) 0 clamp(16px,2vh,28px)}
+.cuts__pick legend{font-weight:600;color:var(--sky);font-size:1.1rem;margin-bottom:14px}
+.cuts__pick label{display:block;width:fit-content;min-height:44px;cursor:pointer;font-family:var(--display);font-weight:900;font-size:clamp(4rem,min(10.6vw,16.5vh),12.5rem);line-height:.88;color:#6A73B8;transition:color .15s}
+.cuts__pick label span{display:block;padding-bottom:.04em;white-space:nowrap;transition:transform .25s var(--pull)}
+.cuts__pick label:hover{color:var(--paper)}
+.cuts__pick label:has(:checked){color:var(--text);text-shadow:.018em .018em 0 var(--wa),.036em .036em 0 var(--wa),.054em .054em 0 var(--wa)}
+.cuts__pick label:has(:checked) span{transform:translateX(.14em)}
+.cuts__pick label:has(:focus-visible){outline:3px solid var(--sky);outline-offset:4px}
+.cuts__pick input{position:absolute;opacity:0;pointer-events:none}
+.cuts__how{min-height:3.2em;font-size:clamp(1.1rem,1.5vw,1.4rem);max-width:30ch;line-height:1.4}
+#social .cuts__how{color:var(--text)}
+.cuts__stage{grid-column:2;grid-row:1/-1;align-self:start;padding:clamp(8px,.8vw,12px) 0 clamp(20px,1.9vw,30px);margin-right:clamp(12px,5.4vw,96px)} /* leaves the floating WhatsApp button clear of the player controls */
+.cuts__screen{position:relative;height:min(80vh,900px);min-height:520px;aspect-ratio:9/16;background:#000;box-shadow:0 0 0 clamp(8px,.8vw,12px) var(--frame),0 clamp(20px,1.9vw,30px) 0 clamp(8px,.8vw,12px) #3A438F}
+.cuts__screen .win__play{padding:clamp(16px,1.6vw,28px)}
+.cuts__screen .win__play svg{width:clamp(76px,7vw,116px);padding:clamp(20px,1.9vw,32px)}
+.cuts__screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.cuts__screen[data-show=bold] [data-cut=bold],.cuts__screen[data-show=clean] [data-cut=clean],.cuts__screen[data-show=split] [data-cut=split],
+/* before the script runs, or without it, the radios do it alone */
+.cuts:has([value=bold]:checked) .cuts__screen:not([data-show]) [data-cut=bold],
+.cuts:has([value=clean]:checked) .cuts__screen:not([data-show]) [data-cut=clean],
+.cuts:has([value=split]:checked) .cuts__screen:not([data-show]) [data-cut=split]{visibility:visible}
+.cuts .credit{grid-column:1;margin-top:24px;max-width:46ch}
+
+/* ---------- his own page, on the billboard ---------- */
+.hoard{position:relative;padding-bottom:clamp(72px,8vw,140px)}
+.hoard__face{position:relative;z-index:1;border:clamp(8px,1vw,16px) solid var(--frame);background:#000}
+.hoard__face img{width:100%;height:auto;min-height:210px;object-fit:cover;object-position:27% 50%}
+.hoard__copy{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(32px,5vw,96px);align-items:end;padding:clamp(36px,4.4vw,72px) 12% 0}
+.hoard__copy::before,.hoard__copy::after{content:"";position:absolute;top:0;bottom:calc(clamp(72px,8vw,140px)*-1);width:clamp(12px,1.7vw,28px);left:5%;background:linear-gradient(90deg,#39418A,#1B2159 55%,#12173F)}
+.hoard__copy::after{left:auto;right:5%}
+.hoard h3{font-size:clamp(3.2rem,7.4vw,8.6rem)}
+.hoard p{font-size:clamp(1.05rem,1.25vw,1.2rem)}
+.hoard__links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:12px;color:var(--sky);font-weight:600}
+.hoard__links a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.hoard__links a:hover{color:var(--text)}
+
+/* ---------- about ---------- */
+#about{padding:clamp(40px,5vw,80px) 0 clamp(96px,11vw,176px);overflow:hidden;overflow:clip;background:linear-gradient(transparent,rgba(8,11,36,.32) 90px calc(100% - 90px),transparent)}
+.me{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:end}
+.me__photo{aspect-ratio:777/1330;grid-row:1/3;grid-column:1;margin-left:calc(var(--edge)*-1);background:#000}
+/* the photo's red light, moved to the page's rose */
+.me__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;filter:grayscale(1) brightness(2.9) contrast(1.25)}
+.me__photo .shutter__room::after{content:"";position:absolute;inset:0;background:var(--rose);mix-blend-mode:multiply}
+.me__photo .shutter__door{display:grid;place-content:center}
+.me__photo .rm-mark{width:clamp(120px,14vw,220px)}
+.me h2{grid-column:1/-1;grid-row:1;align-self:start;position:relative;z-index:3;margin:clamp(40px,8vw,130px) 0 0 31%;font-weight:900;font-size:clamp(4rem,12.4vw,14rem);line-height:.84}
+.me h2 span{display:block}
+.me__text{grid-column:2;grid-row:2;padding-left:clamp(28px,5vw,96px);max-width:46rem}
+.me__text p{font-size:clamp(1.1rem,1.4vw,1.3rem);margin-top:18px}
+#about .me__text b{color:var(--text);font-weight:600}
+.me__facts{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;margin-top:32px}
+.me__facts dt{color:var(--soft)}
+.me__facts dd{font-weight:600}
+/* tale of the tape */
+.tape{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 32px;margin-top:clamp(64px,8vw,130px);border-block:2px solid var(--frame);padding:clamp(18px,2vw,32px) 0}
+.tape div{display:flex;align-items:flex-end;gap:clamp(12px,1.4vw,24px)}
+.tape dt{order:2;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,3.2rem);line-height:.95;padding-bottom:.35em;max-width:6ch}
+.tape dd{font-family:var(--display);font-weight:900;font-size:clamp(6rem,17vw,18rem);line-height:.78;padding-bottom:.06em}
+.tape__note{margin-top:22px;margin-left:39%;max-width:35rem;font-size:clamp(1.05rem,1.25vw,1.2rem)}
+
+@media (max-width:1000px){
+  .panes{display:grid;grid-template-columns:1fr 1fr;gap:56px 9%;align-items:start}
+  .pane:nth-child(n){width:auto;margin-top:0}
+  .pane:nth-child(2)::before{height:14vw}
+  .pane:nth-child(3){margin-top:-16vw}
+  .pane:nth-child(4)::before,.pane:nth-child(1)::after,.pane:nth-child(3)::after{display:none}
+  .hoard__copy{grid-template-columns:1fr;padding-inline:13%}
+  .hoard h3{font-size:12.5vw}
+  .cuts__screen{height:auto;min-height:0;width:44vw}
+  .cuts__pick label{font-size:9.4vw}
+}
+@media (max-width:760px){
+  .feed__intro{margin-left:0}
+  .feed h2{font-size:17.2vw}
+  .lightbox{grid-template-columns:1fr;padding-block:22px}
+  .lightbox:nth-child(1){margin-right:4%}
+  .lightbox:nth-child(2){margin-left:7%}
+  .lightbox:nth-child(3){margin-right:0}
+  .lightbox h3{font-size:15.5vw}
+  .block__head{grid-template-columns:1fr;gap:16px}
+  .block__top{background-image:repeating-linear-gradient(90deg,transparent 0 4vw,var(--unlit) 4vw 21vw,transparent 21vw 25vw)}
+  /* one window per floor, swapping sides, its name on the wall next to it */
+  .panes{display:block}
+  .pane:nth-child(n){display:grid;grid-template-columns:62% 1fr;gap:0 22px;align-items:end;margin-top:52px}
+  .pane:nth-child(1){margin-top:0}
+  .pane:nth-child(even){grid-template-columns:1fr 62%}
+  .pane:nth-child(n)>*,.pane:nth-child(n)::before{grid-column:2}
+  .pane:nth-child(even)>*,.pane:nth-child(even)::before{grid-column:1}
+  .pane:nth-child(n) .win{grid-row:1/4;grid-column:1}
+  .pane:nth-child(even) .win{grid-column:2}
+  .pane:nth-child(n)::before{content:"";display:block;grid-row:1;align-self:start;height:34vw;margin:0}
+  .pane:nth-child(even)::before{height:22vw}
+  .pane:nth-child(n)::after{display:none}
+  .pane{grid-template-rows:1fr auto auto}
+  .pane h4{margin-top:0;font-size:1.75rem}
+  /* the switch sits right on top of the screen so both fit one phone view */
+  .cuts{display:block}
+  .cuts__stage{margin-right:0}
+  .cuts__pick{margin:30px 0 0}
+  .cuts__pick .row{display:flex;gap:4px;margin:0 -8px;padding:0 8px}
+  .cuts__pick label{flex:auto;display:grid;place-items:center;min-height:56px;font-size:clamp(1.5rem,8.4vw,4rem);color:var(--paper);background:var(--frame)}
+  .cuts__pick label:has(:checked){color:var(--ink);background:var(--paper);text-shadow:none}
+  .cuts__pick label:has(:checked) span{transform:none}
+  .cuts__pick label:has(:focus-visible){outline-offset:-5px;outline-color:var(--link-day)}
+  .cuts__screen{width:auto;margin:12px 8px 0}
+  .cuts__how{margin-top:46px;max-width:none;min-height:2.8em}
+  .hoard__copy::before{left:3%}.hoard__copy::after{right:3%}
+  .me{display:block}
+  .me__photo{width:78%;aspect-ratio:777/1180;margin-top:-5vw}
+  .me__photo img{object-position:50% 30%}
+  .me h2{margin:0;font-size:19vw}
+  .me__text{padding-left:0}
+  .tape{display:block;padding:0;border-bottom:0}
+  .tape div{border-bottom:2px solid var(--frame);padding:14px 0 10px;gap:20px}
+  .tape dt{font-size:2.6rem;max-width:none;padding-bottom:.1em}
+  .tape dd{font-size:8rem}
+  .tape__note{margin-left:0}
+}

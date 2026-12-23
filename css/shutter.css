@@ -37,12 +37,10 @@
 .scene__day .who{max-width:44ch;margin-left:39%;text-align:left;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;color:var(--ink-muted)}
 
 .scene.pinned{height:330vh}
-.scene.pinned .scene__pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--night)}
+.scene.pinned .scene__pin{isolation:isolate;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--night)}
 .scene.pinned .hero,.scene.pinned .scene__day,.scene.pinned .scene__door{position:absolute;inset:0;min-height:0}
-.scene.pinned .hero{height:100svh}
-.scene.pinned .scene__day{visibility:hidden}
-.scene.pinned.opening .scene__day{visibility:visible}
-.scene.pinned.covered .hero,.scene.pinned.opening .hero{visibility:hidden}
+.scene.pinned .hero{height:100svh;z-index:1} /* daylight waits under the hero until the door has covered it */
+.scene.pinned.opening .scene__day{z-index:2}
 .scene.pinned .scene__door{z-index:3;transform:translate3d(0,-102%,0);will-change:transform}
 /* page load: the door is down with the monogram on it, then it is pulled up on the night sky (CSS only, so it can't get stuck) */
 .scene.pinned.arriving .scene__door{animation:lift 1.25s .4s var(--pull) both}

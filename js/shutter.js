@@ -25,6 +25,8 @@
   };
   const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
   door.addEventListener('animationend',arrived);
+  // keyboard focus landing on the hero while the door is down: go back up to where it can be seen
+  scene.querySelector('.hero').addEventListener('focusin',()=>{if(scene.classList.contains('covered')){if(typeof lenis!=='undefined'&&lenis)lenis.scrollTo(scene.offsetTop,{immediate:true});else scrollTo(0,scene.offsetTop)}});
   addEventListener('scroll',ask,{passive:true});
   addEventListener('resize',ask);
   draw();

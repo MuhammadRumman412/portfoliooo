@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#080B24">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 <link rel="stylesheet" href="vendor/lenis/lenis.css">
+<link rel="icon" href="img/rm-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
@@ -26,6 +27,7 @@
   --wa:#6D28D9; --wa-hi:#7C3AED; --wa-ink:#FFFFFF; /* dark purple, the theme's call-to-action colour */
   --display:"Big Shoulders Display",Impact,sans-serif;
   --body:"Hanken Grotesk",system-ui,sans-serif;
+  --edge:clamp(16px,2.2vw,40px); /* page margin */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;color-scheme:dark;scroll-padding-top:92px}
@@ -41,7 +43,7 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
 .day :focus-visible{outline-color:var(--link-day)}
-.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.wrap{width:calc(100% - var(--edge)*2);max-width:1640px;margin:0 auto}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.005em}
 h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
 h3{font-size:1.75rem;font-weight:700;line-height:1}
@@ -65,7 +67,7 @@ section{padding:120px 0}
 nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-color:var(--rule)}
 .nav-in{display:flex;align-items:center;gap:32px;height:76px;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
-.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:10px;letter-spacing:.01em}
+.logo{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:10px;letter-spacing:.01em}
 .nav-links{display:flex;gap:30px;margin-left:auto;color:var(--muted);font-weight:500}
 .nav-links a{transition:color .2s}
 .nav-links a:hover{color:var(--text)}
@@ -93,154 +95,28 @@ nav.scrolled{background:rgba(8,11,36,.92);backdrop-filter:blur(10px);border-colo
 #pillar canvas{display:block;width:100%;height:100%}
 .free{display:flex;align-items:center;gap:12px;color:#c9c8d6;font-size:.98rem}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--wa-hi);box-shadow:0 0 0 4px rgba(124,58,237,.3)}
-.hero-hi{width:calc(100% - clamp(32px,4.4vw,80px));margin:auto auto 0}
+.hero-hi{margin-top:auto;margin-bottom:0}
 .stroke-text{display:grid;gap:22px;line-height:0}
 .stroke-text__svg{display:block;width:100%;height:auto;overflow:visible}
 .stroke-text__stroke,.stroke-text__fill{user-select:none}
-.hero-bottom{width:calc(100% - clamp(32px,4.4vw,80px));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.hero-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
 .hero h1{font-size:clamp(2.3rem,min(5vw,9vh),4.8rem);font-weight:700;max-width:17ch}
 .hero .lead{color:#d6d5e6;max-width:52ch;margin-bottom:clamp(18px,3vh,28px);font-size:clamp(1rem,2.1vh,1.15rem)}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 
-.frame::before{content:"";position:absolute;top:0;left:0;right:0;height:26px;z-index:2;background:#151a45;
-  background-image:radial-gradient(circle,#ff5f57 3.5px,transparent 4px),radial-gradient(circle,#febc2e 3.5px,transparent 4px),radial-gradient(circle,#28c840 3.5px,transparent 4px);
-  background-repeat:no-repeat;background-size:10px 10px;background-position:12px 8px,28px 8px,44px 8px}
 /* ---------- daylight band ---------- */
 .day{position:relative;color:var(--ink)}
 .day::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--paper)} /* paper under the LightPillar layer */
 .day h2{color:var(--ink)}
 
-.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
-.svc{padding:28px 28px 8px 0;margin-right:28px;border-right:1px solid var(--ink-rule)}
-.svc:last-child{border-right:0;margin-right:0}
-.svc h3{margin-bottom:12px}
-.svc p{color:var(--ink-muted)}
-
-#work{padding-top:0}
-.frame{display:block;position:relative;border-radius:12px;overflow:hidden;background:#151a45;border:1px solid var(--ink-rule);box-shadow:0 30px 60px -36px rgba(11,16,51,.55)}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:top;padding-top:26px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-a.frame:hover img{transform:scale(1.03)}
 .kind{display:block;color:var(--ink-muted);font-weight:500;margin-bottom:10px}
-/* flagship project: copy on top, live site and demo video side by side */
-.flagship{padding-bottom:72px;margin-bottom:72px;border-bottom:1px solid var(--ink-rule)}
-.flag-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 64px;align-items:start;margin-bottom:44px}
-.flag-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:var(--wa);color:var(--wa-ink);font-size:.85rem;font-weight:600;margin-bottom:18px}
-.flag-tag i{width:7px;height:7px;border-radius:50%;background:#fff}
-.flagship h3{font-size:clamp(2.8rem,5.4vw,4.6rem);margin-bottom:14px}
-.flagship p{color:var(--ink-muted);margin-bottom:24px;max-width:56ch}
-.flag-links{display:flex;flex-wrap:wrap;gap:12px 28px}
-.flag-media{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.flag-media figure{margin:0}
-.flag-media .frame img{height:auto;aspect-ratio:16/9;padding-top:0;margin-top:26px}
-.flag-video{position:relative;border-radius:12px;overflow:hidden;background:#151a45;border:1px solid var(--ink-rule);box-shadow:0 30px 60px -36px rgba(11,16,51,.55)}
-.flag-video .bar{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;color:#c9c8d6;font-size:.75rem;font-weight:600;letter-spacing:.02em}
-.flag-video .bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}
-.flag-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.flag-media figcaption{color:var(--ink-muted);font-size:.9rem;margin-top:12px}
-.features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-bottom:32px}
-.features li{padding:10px 0;border-top:1px solid var(--ink-rule);font-weight:500;font-size:.98rem}
-.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
-.proj .frame{aspect-ratio:16/10;margin-bottom:26px}
-.proj h3{font-size:2.4rem;margin-bottom:10px}
-.proj p{color:var(--ink-muted);margin-bottom:20px;max-width:52ch}
 .day .text-link{color:var(--link-day)}
-
-/* ---------- social growth (prominent) ---------- */
-#social{position:relative;overflow:hidden;padding-top:140px;border-top:1px solid var(--rule)}
-#social::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 85% 8%,rgba(255,159,252,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 5% 40%,rgba(82,39,255,.18),transparent 70%)}
-#social .wrap{position:relative}
-.social-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:88px}
-.social-h{font-size:clamp(3.2rem,6.6vw,6.2rem);max-width:13ch}
-.social-intro{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.social-intro p{color:#c9c8d6;font-size:1.2rem;max-width:52ch}
-/* subgrid: titles, intros and lists line up across the three offers even when a title wraps */
-.offers{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);gap:0 40px;margin-bottom:110px}
-.offer{position:relative;padding-top:33px;display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
-.offer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--bar,var(--sky));transform-origin:left}
-.offer:nth-child(2){--bar:var(--rose)}
-.offer:nth-child(3){--bar:var(--wa-hi)}
-.offer h3{font-size:clamp(2.1rem,3.2vw,2.8rem);margin-bottom:16px}
-.offer p{color:var(--muted);margin-bottom:22px}
-.offer ul{list-style:none}
-.offer li{padding:10px 0;border-top:1px solid var(--rule);font-weight:500}
-.svc-link{margin-top:14px;font-size:.95rem}
-.day .svc-link{color:var(--link-day)}
-.proof-h{font-size:clamp(2rem,3.4vw,2.8rem)}
-
-/* ---------- reels ---------- */
-#reels{scroll-margin-top:92px;margin-bottom:110px}
-.reels-head{margin-bottom:32px}
-.reels-head p{color:var(--muted);max-width:64ch;margin-top:14px}
-.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none}
-.reel video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#000;border:1px solid var(--rule);border-radius:14px}
-.reel h4{font:600 1rem/1.3 inherit;margin-top:12px}
-.reel span{display:block;color:var(--muted);font-size:.9rem}
-/* desktop: text in the first column, the three edits in the other three, same card width as the sample reels */
-#editing{scroll-margin-top:92px;margin-bottom:110px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;align-items:start}
-#editing .reels-head{grid-row:1 / span 2;margin:0;padding-right:12px}
-#editing .reels,#editing .reels-note{grid-column:2 / -1}
-.reels.reels-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.reels-note{color:var(--muted);font-size:.85rem;margin-top:22px}
-
-/* ---------- content ---------- */
-.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center}
-.content-copy p{color:var(--muted);font-size:1.125rem;max-width:44ch;margin-top:22px}
-.chan .img{height:230px;overflow:hidden;background:#000;position:relative}
-.chan .img img{width:100%;height:100%;object-fit:cover}
-.chan .body{padding:26px 28px 30px}
-.chan .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.pill{font-size:.85rem;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
-.chan h3{font-size:2rem;margin-bottom:8px}
-.chan p{color:var(--muted);margin-bottom:20px}
-.chan .links{display:flex;flex-wrap:wrap;gap:12px 26px;color:var(--sky)}
-/* holographic foil card */
-.chan:not(.holo){background:var(--night-2);border:1px solid var(--rule);border-radius:20px;overflow:hidden}
-.chan.holo{overflow:visible}
-.holo-rotor{background:var(--night-2);border:1px solid var(--rule);border-radius:20px;overflow:hidden;will-change:transform;transform-style:preserve-3d}
-.holo-foil{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .4s ease}
-.holo-foil.on{opacity:1}
 
 /* ---------- process (a real sequence) ---------- */
 #process{padding-top:0}
 #process .head{display:block}
 #process .head p{margin-top:18px}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;counter-reset:s}
-.steps::before{content:"";position:absolute;top:31px;left:32px;right:calc(33.33% - 8px);height:1px;background:repeating-linear-gradient(90deg,var(--sky) 0 6px,transparent 6px 12px);opacity:.6}
-.steps li{position:relative;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--night);border:1px solid var(--sky);font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--sky);margin-bottom:24px;position:relative}
-.steps li:last-child::before{background:var(--wa);border-color:var(--wa);color:var(--wa-ink)}
-.steps h3{margin-bottom:10px}
-.steps p{color:var(--muted);max-width:34ch}
 
-/* ---------- about ---------- */
-#about{padding-top:0}
-.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
-.portrait{position:relative;aspect-ratio:4/4.6;border-radius:16px;overflow:hidden;border:1px solid var(--rule)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,11,36,.85))}
-.portrait .rm-mark{position:absolute;left:18px;bottom:16px;width:84px;z-index:2;filter:drop-shadow(0 0 16px rgba(141,128,255,.6))}
-.profile{margin-top:8px}
-.profile div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.profile dt{color:var(--muted)}
-.profile dd{text-align:right;font-weight:500}
-.about-text h2{margin-bottom:28px}
-.about-text p{color:var(--muted);font-size:1.125rem;margin-bottom:20px;max-width:58ch}
-.about-text p b{color:var(--text);font-weight:600}
-.ring{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:center;padding:28px 0;border-block:1px solid var(--rule)}
-.ring-nums{display:flex;gap:28px;grid-row:span 2}
-.ring-nums div{text-align:center}
-.ring-nums b{display:block;font-family:var(--display);font-weight:900;font-size:3.4rem;line-height:1;color:var(--rose)}
-.ring-nums span{font-size:.85rem;color:var(--muted)}
-.ring p{margin:0;font-size:1rem}
-
-/* ---------- contact ---------- */
-#contact{padding-bottom:140px;text-align:center;position:relative}
-#contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 70%,rgba(109,40,217,.2),transparent 70%);pointer-events:none}
-#contact .wrap{position:relative}
-#contact h2{font-size:clamp(3rem,7.4vw,6.4rem);max-width:15ch;margin:0 auto 28px}
-#contact p{color:var(--muted);font-size:1.15rem;max-width:52ch;margin:0 auto 10px}
-#contact .roman{color:var(--text);font-style:italic;margin-bottom:40px}
-.contact-ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .btn-big{padding:20px 34px;font-size:1.2rem}
 .btn-big svg{width:24px;height:24px}
 
@@ -251,6 +127,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 
 .wa-float{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(109,40,217,.7);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
+.wa-float.top,.wa-float.away{visibility:hidden} /* the hero and the contact form have their own button */
 .wa-float svg{width:30px;height:30px;fill:#fff}
 .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:ring 2.4s 1.5s 4}
 @keyframes ring{to{transform:scale(1.7);opacity:0}}
@@ -263,50 +140,25 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
-  .nav-li{display:none}
-  .head,.flag-top,.content,.about,.social-top{grid-template-columns:1fr}
-  .flag-top{margin-bottom:36px}
-  .work-grid{gap:28px}
-  .proj h3{font-size:2rem}
-  #editing{display:block}
-  #editing .reels-head{margin-bottom:32px;padding-right:0}
-  .about{align-items:start}
-  .offers{grid-template-columns:1fr;gap:48px}
-  .offer{display:block}
-  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .reels.reels-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .head{gap:16px;margin-bottom:48px}
-  .services{grid-template-columns:1fr 1fr}
-  .svc:nth-child(2){border-right:0;margin-right:0}
-  .svc:nth-child(n+3){border-top:1px solid var(--ink-rule)}
-  .about{gap:48px}
-  .portrait{max-width:440px}
+  .nav-li,.nav-cta{display:none}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--night-2);border-bottom:1px solid var(--rule);color:var(--text)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:16px var(--edge);border-top:1px solid var(--rule)}
+  .menu-btn{display:grid;place-items:center;margin-left:auto}
+  .nav-end{margin-left:0}
+  .head{grid-template-columns:1fr;gap:16px;margin-bottom:48px}
 }
 @media (max-width:760px){
   section{padding:84px 0}
-  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--night-2);border-bottom:1px solid var(--rule);color:var(--text)}
-  .nav-links.open{display:flex}
-  .reels.reels-3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-  .reels-3 .reel{scroll-snap-align:start}
-  .nav-links a{padding:16px;border-top:1px solid var(--rule)}
-  .nav-cta{display:none}
-  .menu-btn{display:grid;place-items:center;margin-left:auto}
-  .nav-end{margin-left:0}
   .hero-bottom{grid-template-columns:1fr}
-  .free{padding-right:72px} /* clear of the floating WhatsApp button */
-  .services,.work-grid,.features,.flag-media{grid-template-columns:1fr}
-  .svc{margin-right:0;border-right:0;padding-right:0}
-  .svc:nth-child(n+2){border-top:1px solid var(--ink-rule)}
-  .work-grid{gap:56px}
-  .steps{grid-template-columns:1fr;gap:36px}
-  .steps::before{top:32px;bottom:32px;left:32px;right:auto;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--sky) 0 6px,transparent 6px 12px)}
-  .steps li{padding-left:88px}
-  .steps li::before{position:absolute;left:0;top:0;margin:0}
-  .ring{grid-template-columns:1fr}
-  .ring-nums{grid-row:auto}
+  /* everything in one screen down to 360x640 */
+  .hero{padding-top:84px;gap:18px}
+  .hero-bottom{gap:14px}
+  .hero h1{font-size:min(8.2vw,2.3rem);max-width:none}
+  .free{font-size:min(.88rem,3.8vw);white-space:nowrap}
   .btn-big{padding:18px 26px;font-size:1.05rem}
-  .hero-ctas,.contact-ctas{flex-direction:column;align-items:center}
-  .hero-ctas .btn,.contact-ctas .btn{width:min(100%,300px);justify-content:center}
+  .hero-ctas{gap:10px;flex-wrap:nowrap}
+  .hero-ctas .btn{flex:auto;justify-content:center;padding:15px 12px;font-size:.95rem}
 }
 /* ===== motion (only when .motion is set, i.e. reduced motion is off) ===== */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
@@ -315,26 +167,18 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 .motion .hero .lead{animation:rise .9s 1.25s cubic-bezier(.2,.8,.2,1) both}
 .motion .hero-ctas,.motion .hero .free{animation:rise .9s 1.4s cubic-bezier(.2,.8,.2,1) both}
 /* scroll reveals */
-.motion h2.wipe{clip-path:inset(0 0 100% 0);transform:translateY(.25em);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.motion h2.wipe.in{clip-path:inset(-20% -5% -25% -5%);transform:none}
-/* process: line draws, then each step lights up in order */
-.motion .steps::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .2s}
-.motion .steps.in::before{transform:none}
-.motion .steps li::before{opacity:0;scale:.5;transition:opacity .3s var(--sd),scale .6s cubic-bezier(.3,1.6,.5,1) var(--sd)}
-.motion .steps li>*{opacity:0;translate:0 14px;transition:opacity .6s calc(var(--sd) + .15s),translate .6s cubic-bezier(.2,.8,.2,1) calc(var(--sd) + .15s)}
-.motion .steps.in li::before,.motion .steps.in li>*{opacity:1;scale:1;translate:none}
-.steps li:nth-child(1){--sd:.1s}.steps li:nth-child(2){--sd:.75s}.steps li:nth-child(3){--sd:1.4s}
-@media (max-width:760px){
-  .motion .steps::before{transform:scaleY(0);transform-origin:top}
-  .motion .steps.in::before{transform:none}
-}
-
+.motion .wipe{clip-path:inset(0 0 100% 0);transform:translateY(.25em);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.motion .wipe.in{clip-path:inset(-20% -5% -25% -5%);transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
 </style>
 <link rel="stylesheet" href="css/shutter.css">
+<link rel="stylesheet" href="css/night.css">
+<link rel="stylesheet" href="css/shops.css">
+<link rel="stylesheet" href="css/sign.css">
+<link rel="stylesheet" href="css/street.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -361,12 +205,13 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 <div id="progress"></div>
 <div id="pillar" aria-hidden="true"><canvas></canvas></div>
 
+<main id="main" tabindex="-1">
 <div class="scene arriving" id="scene">
 <script>if(document.documentElement.classList.contains('motion')&&innerHeight>=600)scene.classList.add('pinned')</script>
 <div class="scene__pin">
 <header class="hero">
   <div id="lightfall" aria-hidden="true"></div>
-  <div class="hero-hi"><span id="strokeHi" class="stroke-text" role="img" aria-label="Hi, I’m Rumman"></span></div>
+  <div class="wrap hero-hi"><span id="strokeHi" class="stroke-text" role="img" aria-label="Hi, I’m Rumman"></span></div>
   <div class="wrap hero-bottom">
     <h1>Websites that bring local businesses more customers.</h1>
     <div>
@@ -392,20 +237,19 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 </div>
 </div>
 
-<main id="main" tabindex="-1">
 <div class="day">
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <h2>Everything a local business needs online</h2>
+      <h2>What I put behind the shutter</h2>
       <p>Most customers check Google before they visit. I make sure what they find makes them pick you.</p>
     </div>
-    <div class="services">
-      <div class="svc"><h3>Business websites</h3><p>Clean, fast sites that show your menu, services, prices, photos and reviews.</p></div>
-      <div class="svc"><h3>WhatsApp ordering</h3><p>One-tap buttons so customers can order, book or ask questions straight on WhatsApp.</p></div>
-      <div class="svc"><h3>Google presence</h3><p>Your site linked to Google Maps with location, timings and all your branches.</p></div>
-      <div class="svc"><h3>Social media, reels &amp; editing</h3><p>Cinematic product visuals, reels, video editing of any kind and full page management to grow your reach.</p><a class="text-link svc-link" href="#social">See social services</a></div>
-    </div>
+    <ul class="trade">
+      <li><h3 class="wipe" style="--r:7.32"><span style="--w:3.48">Business</span> <span style="--w:3.63">websites</span></h3><p>Clean, fast sites that show your menu, services, prices, photos and reviews.</p></li>
+      <li><h3 class="wipe" style="--r:7.6"><span class="dips" style="--w:4.04">WhatsApp</span> <span class="dips" style="--w:3.34">ordering</span></h3><p>One-tap buttons so customers can order, book or ask questions straight on WhatsApp.</p></li>
+      <li><h3 class="wipe" style="--r:6.45"><span class="dips" style="--w:2.62">Google</span> <span class="dips" style="--w:3.61">presence</span></h3><p>Your site linked to Google Maps with location, timings and all your branches.</p></li>
+      <li><h3 class="wipe" style="--r:11.22"><span style="--w:5.26">Social media,</span> <span class="dips" style="--w:5.75">reels &amp; editing</span></h3><p>Cinematic product visuals, reels, video editing of any kind and full page management to grow your reach.</p><a class="text-link" href="#social">See social services</a></li>
+    </ul>
   </div>
 </section>
 
@@ -413,147 +257,206 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   <div class="wrap">
     <div class="head">
       <h2>Projects I’ve built</h2>
-      <p>My biggest build is Climate Plot, the full web app that won my team a Google Developer Groups hackathon. Below it are concept sites I built to show what your business could look like online. Click any project to try it live.</p>
+      <p>My biggest build is Climate Plot, the full web app that won my team a Google Developer Groups hackathon. Below it are concept sites I built to show what your business could look like online. Step inside any of them.</p>
     </div>
 
-    <article class="flagship">
-      <div class="flag-top">
-        <div>
-          <span class="flag-tag"><i></i>Hackathon winner</span>
-          <span class="kind">Winner of the GDG hackathon at IST Islamabad, December 2026</span>
-          <h3 translate="no">Climate Plot</h3>
+    <article class="shop shop--main">
+      <div class="sign">
+        <h3 class="paint" translate="no">Climate Plot</h3>
+        <p>Winner of the GDG hackathon at IST Islamabad, December 2026</p>
+      </div>
+      <div class="front">
+        <div class="front__win shutter" data-shutter="enter" style="--wait:.9s">
+          <a class="shutter__room" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/climate-plot.jpg" alt="Climate Plot home page: a 3D house under the sun's path and a Plan my upgrades button" width="1200" height="750" loading="lazy"></a>
+          <div class="shutter__door" aria-hidden="true"><p class="paint">Keep the house cool. Cut the bill.</p></div>
         </div>
-        <div>
+        <figure class="front__video flag-video">
+          <video src="reels/climate-plot-demo.mp4" poster="reels/climate-plot-demo.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Climate Plot demo video"></video>
+          <figcaption>Demo video, 2:41: our skit about the electricity bill, then a walk through the app.</figcaption>
+        </figure>
+        <ul class="fitted">
+          <li>Gemini chat in English or Urdu</li>
+          <li>Reads your bill from a photo</li>
+          <li>3D house with the real sun path</li>
+          <li>Walk inside solar homes for 5 cities</li>
+          <li>Budget optimiser for upgrades</li>
+          <li>Save and share your plan</li>
+        </ul>
+        <div class="counter">
           <p>An AI home energy advisor for Pakistani families. Tell it your city, your house and your budget, and it shows exactly which upgrades keep the house cool and cut the electricity bill the most. Built in a few days with my team, Null pointers.</p>
-          <ul class="features">
-            <li>Gemini chat in English or Urdu</li>
-            <li>Reads your bill from a photo</li>
-            <li>3D house with the real sun path</li>
-            <li>Walk inside solar homes for 5 cities</li>
-            <li>Budget optimiser for upgrades</li>
-            <li>Save and share your plan</li>
-          </ul>
-          <div class="flag-links">
+          <div class="shop__do">
+            <button type="button" class="btn step-in" data-url="https://climate-plot.vercel.app/" data-name="Climate Plot" hidden>Step inside<span class="sr-only"> Climate Plot</span></button>
             <a class="text-link" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
             <a class="text-link" href="https://github.com/MuhammadRumman412/Hackathon-26" target="_blank" rel="noopener">Code on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
           </div>
         </div>
       </div>
-      <div class="flag-media">
-        <figure>
-          <a class="frame" href="https://climate-plot.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/climate-plot.jpg" alt="Climate Plot home page: a 3D house under the sun's path and a Plan my upgrades button" width="1200" height="750" loading="lazy"></a>
-          <figcaption>The live site. Click it to try the app.</figcaption>
-        </figure>
-        <figure>
-          <div class="flag-video">
-            <div class="bar"><i></i>Demo video</div>
-            <video src="reels/climate-plot-demo.mp4" poster="reels/climate-plot-demo.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Climate Plot demo video"></video>
-          </div>
-          <figcaption>Demo video, 2:41: our skit about the electricity bill, then a walk through the app.</figcaption>
-        </figure>
-      </div>
     </article>
 
-    <div class="work-grid">
-      <article class="proj">
-        <a class="frame" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/honey.jpg" alt="Honey & Flour website screenshot" width="1200" height="750" loading="lazy"></a>
-        <span class="kind">Bakery concept</span>
-        <h3 translate="no">Honey &amp; Flour</h3>
-        <p>A full website for an artisan bakery, built to turn visitors into orders: filterable menu, shopping basket, a custom cake builder with live pricing and a pre-order countdown.</p>
-        <a class="text-link" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <div class="street">
+      <article class="shop shop--side bakery">
+        <div class="building">
+          <div class="sign"><h3 class="paint" translate="no">Honey &amp; Flour</h3></div>
+          <div class="canopy" aria-hidden="true"></div>
+          <div class="shutter" data-shutter="enter" style="--wait:.3s">
+            <a class="shutter__room" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/honey.jpg" alt="Honey &amp; Flour website: fresh sourdough and croissants beside the order buttons" width="1200" height="750" loading="lazy"></a>
+            <div class="shutter__door" aria-hidden="true"><p class="paint">Fresh bread</p></div>
+          </div>
+        </div>
+        <div class="shop__text">
+          <span class="kind">Bakery concept</span>
+          <p>A full website for an artisan bakery, built to turn visitors into orders: filterable menu, shopping basket, a custom cake builder with live pricing and a pre-order countdown.</p>
+          <div class="shop__do">
+            <button type="button" class="btn btn-ink step-in" data-url="https://honey-flour.vercel.app/" data-name="Honey &amp; Flour" hidden>Step inside<span class="sr-only"> Honey &amp; Flour</span></button>
+            <a class="text-link" href="https://honey-flour.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
       </article>
-      <article class="proj">
-        <a class="frame" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/gym.jpg" alt="Life Fitness website screenshot" width="1200" height="750" loading="lazy"></a>
-        <span class="kind">Gym concept, Rawalpindi</span>
-        <h3 translate="no">Life Fitness</h3>
-        <p>A bold site for a strength and combat gym, with training programs, membership plans in rupees, a free-class offer and a membership signup form.</p>
-        <a class="text-link" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <article class="shop shop--side gym">
+        <div class="building">
+          <div class="sign"><h3 class="paint" translate="no">Life<br>Fitness</h3></div>
+          <div class="shutter gate" data-shutter="enter" style="--wait:1.1s">
+            <a class="shutter__room" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/gym.jpg" alt="Life Fitness website: Forge your strength, beside a figure lifting a barbell" width="1200" height="750" loading="lazy"></a>
+            <svg aria-hidden="true"><path class="links"/><path class="bars"/><path class="pins"/></svg>
+          </div>
+        </div>
+        <div class="shop__text">
+          <span class="kind">Gym concept, Rawalpindi</span>
+          <p>A bold site for a strength and combat gym, with training programs, membership plans in rupees, a free-class offer and a membership signup form.</p>
+          <div class="shop__do">
+            <button type="button" class="btn btn-ink step-in" data-url="https://project-gym-sigma.vercel.app/" data-name="Life Fitness" hidden>Step inside<span class="sr-only"> Life Fitness</span></button>
+            <a class="text-link" href="https://project-gym-sigma.vercel.app/" target="_blank" rel="noopener">View live site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
       </article>
-      <article class="proj">
-        <a class="frame" href="https://project1-sigma-woad.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/snake.jpg" alt="Samosa Snake game screenshot" width="1200" height="750" loading="lazy"></a>
-        <span class="kind">Browser game</span>
-        <h3 translate="no">Samosa Snake</h3>
-        <p>A classic snake game with a desi twist. You eat samosas, with adjustable speed and grid size, wall wrap, and colour themes including a Pakistan preset.</p>
-        <a class="text-link" href="https://project1-sigma-woad.vercel.app/" target="_blank" rel="noopener">Play it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <article class="shop shop--side kiosk">
+        <div class="building">
+          <div class="sign"><h3 class="paint" translate="no">Samosa Snake</h3></div>
+          <div class="shutter" data-shutter="enter" style="--wait:2s">
+            <a class="shutter__room" href="https://project1-sigma-woad.vercel.app/" target="_blank" rel="noopener" tabindex="-1"><img src="img/snake.jpg" alt="Samosa Snake start screen: a neon green game board" width="1200" height="750" loading="lazy"></a>
+            <div class="hatch__door" aria-hidden="true"><p class="paint">Hungry?</p></div>
+          </div>
+          <div class="ledge" aria-hidden="true"></div>
+        </div>
+        <div class="shop__text">
+          <span class="kind">Browser game</span>
+          <p>A classic snake game with a desi twist. You eat samosas, with adjustable speed and grid size, wall wrap, and colour themes including a Pakistan preset.</p>
+          <div class="shop__do">
+            <button type="button" class="btn btn-ink step-in" data-url="https://project1-sigma-woad.vercel.app/" data-name="Samosa Snake" hidden>Step inside<span class="sr-only"> Samosa Snake</span></button>
+            <a class="text-link" href="https://project1-sigma-woad.vercel.app/" target="_blank" rel="noopener">Play it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
       </article>
     </div>
   </div>
+
+  <dialog class="inside" id="inside" aria-labelledby="insideName" data-lenis-prevent>
+    <div class="inside__bar">
+      <p class="inside__name" id="insideName" translate="no"></p>
+      <a class="text-link" href="#work" target="_blank" rel="noopener">Open in a new tab</a>
+      <button type="button" class="inside__close" autofocus>Close</button>
+    </div>
+    <div class="inside__view shutter">
+      <div class="shutter__room"></div>
+      <div class="shutter__door" aria-hidden="true"><p class="paint"></p></div>
+    </div>
+  </dialog>
 </section>
 </div>
 
 <section id="social">
-  <div class="wrap">
-    <div class="social-top">
-      <h2 class="social-h">Get your business seen on every feed</h2>
-      <div class="social-intro">
-        <p>A website helps the people who search for you. Social media reaches the people who don’t know you yet. I shoot cinematic visuals of your products, turn them into reels and run your pages, so your reach keeps growing while you run the business.</p>
-        <a class="btn btn-wa btn-big wa-link" data-msg="social" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Ask about social media</a>
-      </div>
+  <div class="wrap feed">
+    <h2>Get your business seen on every feed</h2>
+    <div class="feed__intro">
+      <p>A website helps the people who search for you. Social media reaches the people who don’t know you yet. I shoot your products, cut them into reels and run your pages while you run the business.</p>
+      <a class="btn btn-wa btn-big wa-link" data-msg="social" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Ask about social media</a>
     </div>
+  </div>
 
-    <div class="offers">
-      <div class="offer">
-        <h3>Cinematic product visuals</h3>
-        <p>Slow, close, well-lit shots of your food, products and space that make people stop scrolling.</p>
+  <ul class="lightboxes">
+    <li class="lightbox lights">
+      <h3>Product visuals</h3>
+      <div>
+        <p>Slow, close, well-lit shots that make people stop scrolling.</p>
         <ul><li>Food and product close-ups</li><li>Shop and space walkthroughs</li><li>Ready for your menu, website and ads</li></ul>
       </div>
-      <div class="offer">
-        <h3>Reels for your business</h3>
-        <p>Short vertical videos with strong hooks and clean captions, edited for each platform.</p>
-        <ul><li>Hooks and on-screen captions</li><li>Instagram, TikTok and YouTube Shorts</li><li>Trending formats in your style</li></ul>
+      <i class="shade" aria-hidden="true"></i>
+    </li>
+    <li class="lightbox lights">
+      <h3>Reels</h3>
+      <div>
+        <p>Short vertical videos, edited for each platform.</p>
+        <ul><li>Strong hooks and clean on-screen captions</li><li>Instagram, TikTok and YouTube Shorts</li><li>Trending formats in your style</li></ul>
       </div>
-      <div class="offer">
-        <h3>Social media management</h3>
-        <p>I take over your pages and keep them growing, so you don’t have to think about what to post.</p>
+      <i class="shade" aria-hidden="true"></i>
+    </li>
+    <li class="lightbox lights">
+      <h3>Page management</h3>
+      <div>
+        <p>I take over your pages, so you never wonder what to post.</p>
         <ul><li>Content plan and regular posting</li><li>Captions, hashtags and replies</li><li>Monthly check on reach and what’s working</li></ul>
       </div>
-    </div>
+      <i class="shade" aria-hidden="true"></i>
+    </li>
+  </ul>
 
-    <div id="reels">
-      <div class="reels-head">
-        <h3 class="proof-h">Sample reels</h3>
-        <p>Concept reels for local Rawalpindi businesses, each edited in a different style: their own photos mixed with food and gym footage, cut to the beat, with sound design and an end card that tells people how to find them.</p>
+  <div id="reels" class="block">
+    <div class="block__top" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="block__head">
+        <h3>Sample reels</h3>
+        <p>Concept reels for local Rawalpindi businesses, each in a different style: cut to the beat, with sound design and an end card that tells people how to find them.</p>
       </div>
-      <ul class="reels">
-        <li class="reel"><video src="reels/frosty-terrace.mp4?v=2" poster="reels/frosty-terrace.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Frosty Terrace concept reel, cinematic style"></video><h4 translate="no">Frosty Terrace</h4><span>Cinematic: slow, warm, premium</span></li>
-        <li class="reel"><video src="reels/cafe-ice-berg.mp4?v=2" poster="reels/cafe-ice-berg.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Cafe Ice Berg concept reel, POV creator style"></video><h4 translate="no">Cafe Ice Berg</h4><span>POV: creator-style, TikTok text</span></li>
-        <li class="reel"><video src="reels/chefi-n-juicery.mp4?v=2" poster="reels/chefi-n-juicery.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Chefi N Juicery concept reel, fast beat-cut style"></video><h4 translate="no">Chefi N Juicery</h4><span>Fast cuts on every beat</span></li>
-        <li class="reel"><video src="reels/fitlytics.mp4?v=2" poster="reels/fitlytics.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="FitLytics Gym concept reel, hype edit"></video><h4 translate="no">FitLytics Gym</h4><span>Hype edit: impact cuts, phonk</span></li>
+      <ul class="panes lights">
+        <li class="pane" style="--i:0"><div class="win"><video src="reels/frosty-terrace.mp4?v=2" poster="reels/frosty-terrace.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Frosty Terrace concept reel, cinematic style"></video><i class="shade" aria-hidden="true"></i></div><h4 translate="no">Frosty Terrace</h4><p>Cinematic: slow, warm, premium</p></li>
+        <li class="pane" style="--i:2"><div class="win"><video src="reels/cafe-ice-berg.mp4?v=2" poster="reels/cafe-ice-berg.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Cafe Ice Berg concept reel, POV creator style"></video><i class="shade" aria-hidden="true"></i></div><h4 translate="no">Cafe Ice Berg</h4><p>POV: creator-style, TikTok text</p></li>
+        <li class="pane" style="--i:1"><div class="win"><video src="reels/chefi-n-juicery.mp4?v=2" poster="reels/chefi-n-juicery.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Chefi N Juicery concept reel, fast beat-cut style"></video><i class="shade" aria-hidden="true"></i></div><h4 translate="no">Chefi N Juicery</h4><p>Fast cuts on every beat</p></li>
+        <li class="pane" style="--i:3"><div class="win"><video src="reels/fitlytics.mp4?v=2" poster="reels/fitlytics.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="FitLytics Gym concept reel, hype edit"></video><i class="shade" aria-hidden="true"></i></div><h4 translate="no">FitLytics Gym</h4><p>Hype edit: impact cuts, phonk</p></li>
       </ul>
-      <p class="reels-note">Concept reels: each business's own photos plus free stock footage (Pexels) and music (Pixabay).</p>
+      <p class="credit">Concept reels: each business’s own photos plus free stock footage (Pexels) and music (Pixabay).</p>
     </div>
+  </div>
 
-    <div id="editing">
-      <div class="reels-head">
-        <h3 class="proof-h">Video editing</h3>
-        <p>Talking videos, gaming clips, vlogs and more: send me the raw footage and you get back a finished edit with the dead air and mistakes cut, cleaner sound, captions, zooms, B-roll and sound effects. Below is one talking clip edited in three styles.</p>
+  <div id="editing">
+    <div class="wrap cuts">
+      <div class="cuts__head">
+        <h3>One clip, three cuts</h3>
+        <p>Send me raw footage: talking videos, gaming clips, vlogs. You get back a finished edit with the dead air and mistakes cut, cleaner sound, captions, zooms, B-roll and sound effects.</p>
       </div>
-      <ul class="reels reels-3">
-        <li class="reel"><video src="reels/edit-bold.mp4" poster="reels/edit-bold.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the bold style"></video><h4>Bold</h4><span>Big word-by-word captions, punch-in zooms, full-screen B-roll</span></li>
-        <li class="reel"><video src="reels/edit-clean.mp4" poster="reels/edit-clean.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the clean style"></video><h4>Clean</h4><span>Boxed captions, B-roll cards, progress bar</span></li>
-        <li class="reel"><video src="reels/edit-split.mp4" poster="reels/edit-split.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video edited in the split-screen style"></video><h4>Split screen</h4><span>Topic cards and B-roll on top, speaker below</span></li>
-      </ul>
-      <p class="reels-note">Footage: Taylor Bay Studios on YouTube (CC BY), edited by me. Stock B-roll and sound effects from Mixkit.</p>
-    </div>
-
-    <div class="content">
-      <div class="content-copy">
-        <h3 class="proof-h">I do this on my own page every day</h3>
-        <p>I run <span translate="no">clippedup.live</span>, a clip page posting captioned vertical clips on Instagram, TikTok and YouTube. The same editing, hooks and posting habits go into your pages.</p>
-      </div>
-      <article class="chan" id="clipCard">
-        <div class="img"><img src="img/clips.jpg" alt="clippedup.live Instagram reels" width="1427" height="335" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span class="pill">Instagram</span><span class="pill">TikTok</span><span class="pill">YouTube</span><span class="pill">Short-form editing</span></div>
-          <h3 translate="no">clippedup.live</h3>
-          <p>A stream-clip page posting the best moments from top streamers as captioned vertical clips, now on Instagram, TikTok and YouTube.</p>
-          <div class="links">
-            <a class="text-link" href="https://www.instagram.com/clippedup.live/" target="_blank" rel="noopener">Instagram</a>
-            <a class="text-link" href="https://www.tiktok.com/@clippedup.live" target="_blank" rel="noopener">TikTok</a>
-            <a class="text-link" href="https://www.youtube.com/@ClippedUp.live101" target="_blank" rel="noopener">YouTube</a>
-          </div>
+      <fieldset class="cuts__pick">
+        <legend>Press play, then switch the edit while it runs</legend>
+        <div class="row">
+          <label><input type="radio" name="cut" value="bold" checked data-how="Big word-by-word captions, punch-in zooms, full-screen B-roll"><span>Bold</span></label>
+          <label><input type="radio" name="cut" value="clean" data-how="Boxed captions, B-roll cards, progress bar"><span>Clean</span></label>
+          <label><input type="radio" name="cut" value="split" data-how="Topic cards and B-roll on top, speaker below"><span>Split screen</span></label>
         </div>
-      </article>
+      </fieldset>
+      <div class="cuts__stage">
+        <div class="cuts__screen">
+          <video data-cut="bold" src="reels/edit-bold.mp4" poster="reels/edit-bold.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video, bold cut"></video>
+          <video data-cut="clean" src="reels/edit-clean.mp4" poster="reels/edit-clean.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video, clean cut"></video>
+          <video data-cut="split" src="reels/edit-split.mp4" poster="reels/edit-split.jpg?v=2" controls playsinline preload="none" width="540" height="960" aria-label="Talking video, split-screen cut"></video>
+        </div>
+      </div>
+      <div>
+        <p class="cuts__how" aria-live="polite">Big word-by-word captions, punch-in zooms, full-screen B-roll</p>
+        <p class="credit">Footage: Taylor Bay Studios on YouTube (CC BY), edited by me. Stock B-roll and sound effects from Mixkit.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hoard">
+    <div class="hoard__face"><img src="img/clips.jpg" alt="Four captioned clips from the clippedup.live Instagram page" width="1427" height="335" loading="lazy"></div>
+    <div class="hoard__copy">
+      <h3 translate="no">clippedup.live</h3>
+      <div>
+        <p>My own page, and I do this on it every day: the best moments from top streamers, cut into captioned vertical clips. The same editing, hooks and posting habits go into your pages.</p>
+        <div class="hoard__links">
+          <a href="https://www.instagram.com/clippedup.live/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@clippedup.live" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@ClippedUp.live101" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -561,52 +464,90 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
 <section id="process">
   <div class="wrap">
     <div class="head">
-      <h2>Simple process</h2>
+      <h2>Open in about a week</h2>
       <p>Three steps from first message to live site.</p>
     </div>
     <ol class="steps">
-      <li><h3>Message me</h3><p>Send me your business name on WhatsApp and tell me what you want on your website.</p></li>
-      <li><h3>Your feedback</h3><p>I build your site and you tell me what to change: colours, photos, menu, prices. I adjust it until you’re happy.</p></li>
-      <li><h3>Go live</h3><p>Your site goes live with your WhatsApp and Google Maps linked, usually within a week.</p></li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="stage__sign"></div><div class="shutter" data-shutter="enter"><div class="shutter__door"><div class="paint"><span lang="ur" dir="rtl">بند ہے</span></div></div></div></div>
+        <div><h3>Message me</h3><p>Send me your business name on WhatsApp and tell me what you want on your website.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="stage__sign paint">Honey &amp; Flour</div><div class="shutter" data-shutter="enter"><div class="shutter__room"><img src="img/honey.jpg" alt="" width="1200" height="750" loading="lazy"></div><div class="shutter__door"></div></div></div>
+        <div><h3>Your feedback</h3><p>I build your site and you tell me what to change: colours, photos, menu, prices. I adjust it until you’re happy.</p></div>
+      </li>
+      <li>
+        <div class="stage" aria-hidden="true"><div class="stage__sign paint">Honey &amp; Flour</div><div class="shutter" data-shutter="enter"><div class="shutter__room"><img src="img/honey.jpg" alt="" width="1200" height="750" loading="lazy"></div><div class="shutter__door"></div></div></div>
+        <div><h3>Go live</h3><p>Your site goes live with your WhatsApp and Google Maps linked, usually within a week.</p></div>
+      </li>
     </ol>
   </div>
 </section>
 
 <section id="about">
-  <div class="wrap about">
-    <div>
-      <div class="portrait"><img src="img/me.jpg" alt="M.&nbsp;Rumman Mohsin" width="777" height="1600" loading="lazy"><i class="rm-mark" role="img" aria-label="RM"></i></div>
-      <dl class="profile">
-        <div><dt>Based in</dt><dd>Dubai, UAE</dd></div>
-        <div><dt>Roots</dt><dd>Rawalpindi, Pakistan</dd></div>
-        <div><dt>Serving</dt><dd>Pindi and Islamabad</dd></div>
-        <div><dt>Languages</dt><dd>English and Urdu</dd></div>
-      </dl>
-    </div>
-    <div class="about-text">
-      <h2>Young, local and focused on results</h2>
-      <p>I’m an 18-year-old web designer from Rawalpindi. I noticed that many great local businesses, places with hundreds of 5-star reviews, still have no website. Customers searching online can’t see their menu, prices or how to contact them.</p>
-      <p>That’s what I fix. <b>You get a modern website at a fair price, from someone local you can talk to directly on WhatsApp.</b> No agencies and no confusing tech talk.</p>
-      <div class="ring">
-        <div class="ring-nums">
-          <div><b class="count" data-to="3">3</b><span>years boxing</span></div>
-          <div><b class="count" data-to="3">3</b><span>bouts won</span></div>
-          <div><b class="count" data-to="2">2</b><span>gold medals</span></div>
-        </div>
-        <p>Outside of work I’m an amateur boxer. The same discipline goes into every site: show up, stay sharp and finish what I start.</p>
+  <div class="wrap">
+    <div class="me">
+      <h2><span>Five stars.</span> <span>No website.</span></h2>
+      <div class="me__photo shutter" data-shutter="enter">
+        <div class="shutter__room"><img src="img/me.jpg" alt="M.&nbsp;Rumman Mohsin standing in front of a wall of red light lines" width="777" height="1600" loading="lazy"></div>
+        <div class="shutter__door" aria-hidden="true"><i class="rm-mark"></i></div>
+      </div>
+      <div class="me__text">
+        <p>I’m Rumman, 18, from Rawalpindi. I kept noticing great local businesses with hundreds of 5-star reviews and no website. Anyone searching online couldn’t see the menu, the prices or how to get in touch.</p>
+        <p>That’s what I fix. <b>You get a modern website at a fair price, from one person you talk to directly on WhatsApp.</b> No agency and no confusing tech talk.</p>
+        <dl class="me__facts">
+          <dt>Based in</dt><dd>Dubai, UAE</dd>
+          <dt>Roots</dt><dd>Rawalpindi, Pakistan</dd>
+          <dt>Serving</dt><dd>Pindi and Islamabad</dd>
+          <dt>Languages</dt><dd>English and Urdu</dd>
+        </dl>
       </div>
     </div>
+    <dl class="tape">
+      <div><dt>years boxing</dt><dd>3</dd></div>
+      <div><dt>bouts won</dt><dd>3</dd></div>
+      <div><dt>gold medals</dt><dd>2</dd></div>
+    </dl>
+    <p class="tape__note">Outside of work I’m an amateur boxer. The same discipline goes into every site: show up, stay sharp and finish what I start.</p>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <h2>Want to see your business online?</h2>
-    <p>Send me your business name on WhatsApp and tell me what you need: a website, reels, video editing or someone to run your pages.</p>
-    <p class="roman" lang="ur-Latn">Apne business ka naam WhatsApp karein aur batayein aap ko kya chahiye.</p>
-    <div class="contact-ctas">
-      <a class="btn btn-wa btn-big wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span class="wa-num"></span></a>
-      <a class="btn btn-line btn-big" href="https://www.linkedin.com/in/rumman-mohsin-148468432/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="yours__head">
+      <h2>Put your name on it</h2>
+      <div>
+        <p>Type your shop’s name and pick what you need. The button opens WhatsApp with the message already written.</p>
+        <p class="roman" lang="ur-Latn">Apne business ka naam WhatsApp karein aur batayein aap ko kya chahiye.</p>
+      </div>
+    </div>
+    <div class="yours">
+      <div class="board" id="board" aria-hidden="true"><div class="board__name paint" dir="auto">Your shop’s name</div></div>
+      <div class="yours__front">
+        <form class="order" id="order" autocomplete="off">
+          <label for="shopName">What’s your shop called?</label>
+          <input type="text" id="shopName" maxlength="28" dir="auto" autocomplete="organization" enterkeyhint="done" placeholder="English or Urdu">
+          <fieldset>
+            <legend>What do you need?</legend>
+            <ul>
+              <li><label><input type="checkbox" value="a website">Website</label></li>
+              <li><label><input type="checkbox" value="reels">Reels</label></li>
+              <li><label><input type="checkbox" value="video editing">Video editing</label></li>
+              <li><label><input type="checkbox" value="someone to run my pages">Someone to run my pages</label></li>
+            </ul>
+          </fieldset>
+        </form>
+        <div class="doorway shutter" id="doorway" data-step="0">
+          <div class="shutter__room">
+            <div class="note"><b>Your message</b><p id="note" dir="auto"></p></div>
+            <div class="go">
+              <a class="btn btn-wa btn-big wa-link" id="go" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp <span class="wa-num"></span></a>
+              <a class="btn btn-line btn-big" href="https://www.linkedin.com/in/rumman-mohsin-148468432/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="shutter__door" aria-hidden="true"><p class="paint">Opening soon</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -625,7 +566,7 @@ footer{border-top:1px solid var(--rule);padding:32px 0;color:var(--muted);font-s
   </div>
 </footer>
 
-<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="wa-float wa-link top" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></symbol>
@@ -664,22 +605,19 @@ menuBtn.onclick=()=>setMenu(!links.classList.contains('open'));
 links.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);menuBtn.focus()}});
 // scroll progress + nav background
-const bar=document.getElementById('progress');
+const bar=document.getElementById('progress'),waFloat=document.querySelector('.wa-float');
 let maxScroll=1,ticking=false;
 const measure=()=>maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
 measure();addEventListener('resize',measure);addEventListener('load',measure);
+addEventListener('load',()=>{nav.classList.toggle('scrolled',scrollY>20);waFloat.classList.toggle('top',scrollY<innerHeight*.5)}); // reloaded mid-page: no scroll event has fired yet
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
   nav.classList.toggle('scrolled',scrollY>20);
+  waFloat.classList.toggle('top',scrollY<innerHeight*.5);
   bar.style.transform=`scaleX(${Math.min(1,scrollY/maxScroll)})`;ticking=false})},{passive:true});
-// count-up
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
-  const to=+e.target.dataset.to,suf=e.target.dataset.suffix||'',t0=performance.now();
-  (function f(t){const p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
-if(!still)document.querySelectorAll('.count').forEach(c=>cio.observe(c));
+new IntersectionObserver(([e])=>waFloat.classList.toggle('away',e.isIntersecting),{rootMargin:'0px 0px -35% 0px'}).observe(document.getElementById('contact'));
 // scroll reveals: headings wipe up
 if(document.documentElement.classList.contains('motion')){
-  document.querySelectorAll('main h2,#contact h2').forEach(h=>h.classList.add('wipe'));
+  document.querySelectorAll('main h2').forEach(h=>h.classList.add('wipe'));
   // a clipped heading has no visible area for the observer, so watch its parent instead
   document.querySelectorAll('.wipe').forEach(h=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){h.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -5% 0px'});o.observe(h.parentElement)});
 }
@@ -1313,318 +1251,14 @@ void main() {
 })();
 </script>
 
-<!-- HoloCard (React Bits) ported to vanilla JS: holographic foil + 3D tilt on the clippedup.live card -->
 <script>
-(function(){
-  const card=document.getElementById('clipCard');if(!card)return;
-  const imgBox=card.querySelector('.img');
-  const canvas=document.createElement('canvas');canvas.className='holo-foil';canvas.setAttribute('aria-hidden','true');
-  imgBox.appendChild(canvas);
-  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false});if(!gl){canvas.remove();return}
-
-  // change this to restyle the foil: bursts | stars | shards | cosmos | rainbow | swirl | glitter | gold
-  const PRESET='shards';
-  const S={preset:['bursts','stars','shards','cosmos','rainbow','swirl','glitter','gold'].indexOf(PRESET),
-    intensity:.85,scale:1,edge:.8,frame:.04,glare:.5,foil:[.76,.78,.82],tiltMax:7,hoverScale:1.02,idle:true};
-  const PERSPECTIVE=1100;
-
-  const VERTEX=`#version 300 es
-in vec2 position;
-void main(){gl_Position=vec4(position,0.0,1.0);}
-`;
-  const FRAGMENT=`#version 300 es
-precision highp float;
-uniform vec2 uSize;
-uniform float uAspect;
-uniform vec2 uTilt;
-uniform vec2 uLight;
-uniform float uDistance;
-uniform int uPreset;
-uniform float uIntensity;
-uniform float uScale;
-uniform float uEdge;
-uniform float uFrame;
-uniform float uGlare;
-uniform vec3 uFoil;
-out vec4 outColor;
-const float TAU=6.28318530718;
-struct Foil{float mask;float angle;float jitter;vec2 facet;};
-float hash(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
-vec2 hash2(vec2 p){return vec2(hash(p),hash(p+17.31));}
-vec3 hue(float t){
-  t=abs(fract(t*0.5)*2.0-1.0);
-  vec3 c=mix(vec3(0.1,0.25,1.0),vec3(0.0,0.85,1.0),smoothstep(0.0,0.25,t));
-  c=mix(c,vec3(0.25,1.0,0.2),smoothstep(0.25,0.45,t));
-  c=mix(c,vec3(1.0,0.92,0.05),smoothstep(0.45,0.65,t));
-  c=mix(c,vec3(1.0,0.45,0.05),smoothstep(0.65,0.85,t));
-  return mix(c,vec3(0.95,0.12,0.3),smoothstep(0.85,1.0,t));
-}
-Foil bursts(vec2 p){
-  vec2 q=mat2(0.7071068,0.7071068,-0.7071068,0.7071068)*(p-vec2(0.5,0.5*uAspect))/(0.283/uScale);
-  vec2 d=fract(q)-0.5;
-  float u=length(d)/0.49;
-  float angle=atan(d.y,d.x);
-  if(u<0.12){
-    float ring=min(floor(u/0.045+0.5),2.0);
-    float count=max(1.0,ring*6.0);
-    float spot=(floor(angle/TAU*count)+0.5)/count*TAU;
-    vec2 dt=vec2(cos(spot),sin(spot))*ring*0.045;
-    float m=smoothstep(0.024,0.012,length(d/0.49-dt));
-    return Foil(m,angle,0.5,vec2(0.0));
-  }
-  bool inner=u<0.66;
-  float slot=angle/TAU*(inner?56.0:72.0);
-  bool shifted=mod(floor(slot),2.0)>0.5;
-  vec2 band=inner?(shifted?vec2(0.45,0.61):vec2(0.33,0.49)):(shifted?vec2(0.84,0.99):vec2(0.7,0.85));
-  float across=abs(u-(band.x+band.y)*0.5)/((band.y-band.x)*0.5);
-  float along=abs(fract(slot)-0.5)*2.0;
-  float width=inner?0.72:0.6;
-  float m=smoothstep(1.0,0.78,across)*smoothstep(width,width-0.2,along);
-  return Foil(m,angle,0.5,vec2(0.0));
-}
-Foil stars(vec2 p){
-  Foil best=Foil(0.0,0.0,0.0,vec2(0.0));
-  vec2 g=p/(0.08/uScale);
-  vec2 base=floor(g);
-  for(int j=-1;j<=1;j++){for(int i=-1;i<=1;i++){
-    vec2 id=base+vec2(float(i),float(j));
-    float pick=hash(id+1.3);
-    vec2 d=g-(id+0.5+(hash2(id)-0.5)*0.55);
-    float m=smoothstep(0.07,0.035,length(d));
-    if(pick<0.62){
-      float size=mix(0.16,0.5,pow(hash(id+9.0),1.8));
-      float sector=TAU/(pick<0.3?4.0:5.0);
-      float k=abs(fract((atan(d.y,d.x)+hash(id+4.0)*TAU)/sector)-0.5)*2.0;
-      float edge=size*mix(1.0,0.36,pow(k,0.6));
-      m=smoothstep(edge,edge*0.8,length(d));
-    }
-    if(m>best.mask)best=Foil(m,hash(id+6.0)*TAU,hash(id+8.0),(hash2(id+2.0)-0.5)*0.6);
-  }}
-  return best;
-}
-Foil shards(vec2 p){
-  vec2 g=p*19.0*uScale;
-  vec2 base=floor(g);
-  float best=9.0;float second=9.0;vec2 id=base;
-  for(int j=-1;j<=1;j++){for(int i=-1;i<=1;i++){
-    vec2 cell=base+vec2(float(i),float(j));
-    float d=length(cell+0.08+hash2(cell)*0.84-g);
-    if(d<best){second=best;best=d;id=cell;}else if(d<second){second=d;}
-  }}
-  float crack=smoothstep(0.015,0.07,second-best);
-  float shine=0.25+0.75*pow(hash(id+7.7),2.0);
-  return Foil((0.2+0.8*crack)*shine,hash(id+3.17)*TAU,hash(id+11.73),(hash2(id+5.0)-0.5)*0.5);
-}
-Foil cosmos(vec2 p){
-  Foil best=Foil(0.0,0.0,0.0,vec2(0.0));
-  vec2 g=p/(0.16/uScale);
-  vec2 base=floor(g);
-  for(int j=-1;j<=1;j++){for(int i=-1;i<=1;i++){
-    vec2 id=base+vec2(float(i),float(j));
-    vec2 d=g-(id+0.5+(hash2(id)-0.5)*0.7);
-    float size=mix(0.16,0.52,hash(id+2.0));
-    float r=length(d);
-    float m=max(smoothstep(0.05,0.0,abs(r-size)),smoothstep(size,size-0.04,r)*0.22);
-    if(m>best.mask)best=Foil(m,hash(id+6.0)*TAU+atan(d.y,d.x)*0.5,hash(id+1.0),(hash2(id+4.0)-0.5)*0.5);
-  }}
-  vec2 fine=p/(0.035/uScale);
-  vec2 cell=floor(fine);
-  float dots=smoothstep(0.2,0.1,length(fine-cell-0.5-(hash2(cell+9.0)-0.5)*0.6))*step(0.55,hash(cell+2.0));
-  if(dots>best.mask)best=Foil(dots,hash(cell)*TAU,hash(cell+3.0),(hash2(cell+7.0)-0.5)*0.6);
-  return best;
-}
-Foil rainbow(vec2 p){return Foil(0.86+0.14*hash(floor(p*700.0*uScale)),0.2,0.5,vec2(0.0));}
-Foil swirl(vec2 p){
-  vec2 d=p-vec2(0.5,0.42*uAspect);
-  float angle=atan(d.y,d.x);
-  float rays=0.55+0.45*smoothstep(0.3,0.7,abs(fract(angle/TAU*60.0*uScale)-0.5)*2.0);
-  return Foil(rays,angle,length(d),vec2(0.0));
-}
-Foil glitter(vec2 p){
-  vec2 g=p*72.0*uScale;
-  vec2 cell=floor(g);
-  float size=mix(0.18,0.4,hash(cell+3.0));
-  float m=smoothstep(size,size*0.55,length(fract(g)-0.5-(hash2(cell)-0.5)*0.5))*step(0.25,hash(cell+5.0));
-  return Foil(m,hash(cell+7.0)*TAU,hash(cell+9.0),(hash2(cell+11.0)-0.5)*0.9);
-}
-Foil gold(vec2 p){
-  Foil flake=glitter(p*0.8);
-  if(flake.mask>0.5)return flake;
-  float etch=0.55+0.45*smoothstep(0.2,0.8,abs(fract((p.x*0.6+p.y)*140.0*uScale)-0.5)*2.0);
-  return Foil(etch,0.9,0.4,vec2(0.0));
-}
-vec3 sparkles(vec2 p,vec3 halfway,vec2 sweep,float awake){
-  vec2 g=p*62.0;
-  vec2 cell=floor(g);
-  vec2 d=fract(g)-0.5-(hash2(cell)-0.5)*0.36;
-  float spin=hash(cell+3.0)*TAU;
-  d=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*d;
-  vec2 a=abs(d);
-  float hexagon=max(a.x*0.866+a.y*0.5,a.y);
-  float size=mix(0.22,0.38,hash(cell+2.0));
-  float piece=smoothstep(size,size-0.07,hexagon)*step(0.42,hash(cell+4.0));
-  vec3 facet=normalize(vec3((hash2(cell+6.0)-0.5)*0.9,1.0));
-  float flash=pow(max(dot(facet,halfway),0.0),6.0);
-  vec3 tint=hue(dot(sweep,vec2(cos(spin),sin(spin)))*1.2+dot(sweep,vec2(0.8,0.6))*0.8+hash(cell+8.0)*0.5);
-  vec3 color=piece*tint*(0.3+1.6*flash)*awake;
-  vec2 fine=p*210.0;
-  vec2 speckCell=floor(fine);
-  float speck=smoothstep(0.24,0.0,length(fract(fine)-0.5-(hash2(speckCell)-0.5)*0.5))*step(0.72,hash(speckCell+1.0));
-  float speckFlash=pow(max(dot(normalize(vec3((hash2(speckCell+2.0)-0.5)*0.9,1.0)),halfway),0.0),10.0);
-  return color+vec3(1.2)*speck*speckFlash*(1.0-piece);
-}
-void main(){
-  vec2 uv=vec2(gl_FragCoord.x/uSize.x,1.0-gl_FragCoord.y/uSize.y);
-  vec2 p=vec2(uv.x,uv.y*uAspect);
-  vec2 center=vec2(0.5,0.5*uAspect);
-  vec2 q=abs(p-center)-center;
-  float outside=length(max(q,0.0))+min(max(q.x,q.y),0.0);
-  float pixel=1.0/uSize.x;
-
-  mat3 rx=mat3(1.0,0.0,0.0,0.0,cos(uTilt.x),sin(uTilt.x),0.0,-sin(uTilt.x),cos(uTilt.x));
-  mat3 ry=mat3(cos(uTilt.y),0.0,-sin(uTilt.y),0.0,1.0,0.0,sin(uTilt.y),0.0,cos(uTilt.y));
-  mat3 turn=rx*ry;
-  vec3 world=turn*vec3(p-center,0.0);
-  vec3 view=normalize(transpose(turn)*(vec3(0.0,0.0,uDistance)-world));
-  vec3 lamp=vec3((uLight-0.5)*vec2(1.1,1.1*uAspect),0.9);
-  vec3 light=normalize(transpose(turn)*(lamp-world));
-  vec3 halfway=normalize(light+view);
-  vec2 sweep=light.xy+view.xy;
-  float sheen=pow(max(halfway.z,0.0),10.0);
-  float shine=pow(max(halfway.z,0.0),80.0);
-  float frame=1.0-smoothstep(uFrame-pixel,uFrame+pixel,-outside);
-
-  Foil f;
-  if(uPreset==0)f=bursts(p);
-  else if(uPreset==1)f=stars(p);
-  else if(uPreset==2)f=shards(p);
-  else if(uPreset==3)f=cosmos(p);
-  else if(uPreset==4)f=rainbow(p);
-  else if(uPreset==5)f=swirl(p);
-  else if(uPreset==6)f=glitter(p);
-  else f=gold(p);
-
-  vec3 metal=uPreset==7?vec3(1.0,0.74,0.38)*dot(uFoil,vec3(0.3333))*1.15:uFoil;
-  vec4 look=uPreset==0?vec4(0.25,1.9,0.12,1.0)
-    :uPreset==1?vec4(0.6,1.4,0.3,1.0)
-    :uPreset==2?vec4(0.9,0.9,0.6,0.5)
-    :uPreset==3?vec4(0.7,1.2,0.35,0.85)
-    :uPreset==4?vec4(0.0,2.2,0.0,0.45)
-    :uPreset==5?vec4(1.6,0.3,0.0,0.4)
-    :uPreset==6?vec4(0.9,1.0,0.6,1.0)
-    :vec4(0.3,1.0,0.2,0.95);
-  vec2 dir=vec2(cos(f.angle),sin(f.angle));
-  float phase=dot(sweep,dir)*look.x+dot(sweep,vec2(0.8,0.6))*look.y+f.jitter*look.z;
-  float spoke=1.0;
-  if(uPreset==5){
-    float facing=dot(normalize(sweep+0.0001),dir);
-    phase=f.jitter*2.4+facing*0.6+length(sweep)*0.8;
-    spoke=0.3+0.7*smoothstep(0.25,0.95,abs(facing));
-  }
-  vec3 tint=hue(phase);
-  if(uPreset==7)tint=mix(tint,metal,0.65);
-  float glint=pow(max(dot(normalize(vec3(f.facet,1.0)),halfway),0.0),24.0)*step(0.001,length(f.facet));
-  bool layered=uPreset==2||uPreset==4||uPreset==5||uPreset==7;
-  vec3 foil=(layered?tint:mix(tint,vec3(1.0),0.12))*(1.15+0.3*sheen)+metal*glint*1.2;
-  float tilted=smoothstep(0.02,0.21,length(sin(uTilt)));
-  float awake=mix(0.2,1.0,tilted);
-  float strength=uIntensity*f.mask*(1.0-frame)*awake;
-  float band=uPreset==5?spoke:layered?0.25+0.75*smoothstep(0.3,0.95,0.5+0.5*cos(phase*TAU*0.5+1.3)):1.0;
-  vec3 color=foil*clamp(strength*look.w*(layered?band:1.0),0.0,1.0);
-  color+=sparkles(p,halfway,sweep,mix(0.55,1.0,tilted))*uEdge*frame;
-  color+=uFoil*sheen*0.12*frame;
-  color+=vec3(sheen*0.07+shine*0.3)*uGlare;
-  outColor=vec4(clamp(color,0.0,1.0),1.0);   // blended over the photo with mix-blend-mode:screen
-}
-`;
-  const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);return gl.getShaderParameter(sh,gl.COMPILE_STATUS)?sh:(console.warn(gl.getShaderInfoLog(sh)),null)};
-  const vs=compile(gl.VERTEX_SHADER,VERTEX),fs=compile(gl.FRAGMENT_SHADER,FRAGMENT);
-  if(!vs||!fs){canvas.remove();return}
-  const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);
-  gl.bindAttribLocation(prog,0,'position');gl.linkProgram(prog);
-  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(prog));canvas.remove();return}
-  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  const U={};['uSize','uAspect','uTilt','uLight','uDistance','uPreset','uIntensity','uScale','uEdge','uFrame','uGlare','uFoil'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
-
-  // wrap card contents so the tilt doesn't fight the scroll-reveal transform on the card itself
-  const rotor=document.createElement('div');rotor.className='holo-rotor';
-  while(card.firstChild)rotor.appendChild(card.firstChild);
-  card.appendChild(rotor);card.classList.add('holo');
-
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st={tx:0,ty:0,tvx:0,tvy:0,lx:.36,ly:.26,lvx:0,lvy:0,lift:1,liftv:0,clock:Math.random()*40};
-  const ptr={x:.5,y:.5,lx:.5,ly:.5,inside:false};
-  let raf=0,last=0,visible=true,calm=0;
-  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-  const spring=(v,vel,tg,k,d,dt)=>{const n=vel+((tg-v)*k-vel*d)*dt;return [v+n*dt,n]};
-
-  const draw=()=>{
-    const w=canvas.width,h=canvas.height;if(!w||!h)return;
-    gl.viewport(0,0,w,h);gl.useProgram(prog);
-    gl.uniform2f(U.uSize,w,h);gl.uniform1f(U.uAspect,h/w);
-    gl.uniform2f(U.uTilt,st.tx*Math.PI/180,st.ty*Math.PI/180);
-    gl.uniform2f(U.uLight,st.lx,st.ly);
-    gl.uniform1f(U.uDistance,PERSPECTIVE/Math.max(1,canvas.clientWidth));
-    gl.uniform1i(U.uPreset,S.preset);gl.uniform1f(U.uIntensity,S.intensity);gl.uniform1f(U.uScale,S.scale);
-    gl.uniform1f(U.uEdge,S.edge);gl.uniform1f(U.uFrame,S.frame);gl.uniform1f(U.uGlare,S.glare);
-    gl.uniform3f(U.uFoil,S.foil[0],S.foil[1],S.foil[2]);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-  };
-
-  const tick=now=>{
-    raf=0;
-    const dt=Math.min(1/30,Math.max(1/240,(now-last)/1000));last=now;
-    let tX=0,tY=0,lX=.36,lY=.26,lift=1;
-    const drifting=S.idle&&!reduce&&!ptr.inside;
-    if(ptr.inside&&!reduce){tX=(.5-ptr.y)*2*S.tiltMax;tY=(ptr.x-.5)*2*S.tiltMax;lX=ptr.lx;lY=ptr.ly;lift=S.hoverScale}
-    else if(drifting){st.clock+=dt;const t=st.clock;
-      tX=Math.sin(t*.7)*S.tiltMax*.28;tY=Math.sin(t*.53+1.2)*S.tiltMax*.4;
-      lX=.5+Math.sin(t*.41)*.42;lY=.38+Math.sin(t*.33+.6)*.3}
-    const steps=Math.ceil(dt/(1/240)),h=dt/steps;
-    for(let i=0;i<steps;i++){
-      [st.tx,st.tvx]=spring(st.tx,st.tvx,tX,150,16,h);
-      [st.ty,st.tvy]=spring(st.ty,st.tvy,tY,150,16,h);
-      [st.lx,st.lvx]=spring(st.lx,st.lvx,lX,220,30,h);
-      [st.ly,st.lvy]=spring(st.ly,st.lvy,lY,220,30,h);
-      [st.lift,st.liftv]=spring(st.lift,st.liftv,lift,320,30,h);
-    }
-    rotor.style.transform=`perspective(${PERSPECTIVE}px) scale(${st.lift}) rotateX(${st.tx}deg) rotateY(${st.ty}deg)`;
-    draw();
-    const motion=Math.abs(st.tvx)+Math.abs(st.tvy)+Math.abs(st.liftv)*40+(Math.abs(st.lvx)+Math.abs(st.lvy))*60+Math.abs(st.tx-tX)+Math.abs(st.ty-tY);
-    calm=motion>.02?0:calm+dt;
-    if(!visible||(!drifting&&!ptr.inside&&calm>.3))return;
-    raf=requestAnimationFrame(tick);
-  };
-  const wake=()=>{if(raf)return;calm=0;last=performance.now();raf=requestAnimationFrame(tick)};
-
-  const track=e=>{
-    if(e.pointerType==='touch'&&e.type==='pointermove'&&!e.buttons)return;
-    const r=card.getBoundingClientRect(),c=canvas.getBoundingClientRect();
-    ptr.x=clamp((e.clientX-r.left)/r.width,0,1);ptr.y=clamp((e.clientY-r.top)/r.height,0,1);
-    ptr.lx=clamp((e.clientX-c.left)/c.width,0,1);ptr.ly=clamp((e.clientY-c.top)/c.height,0,1);
-    ptr.inside=true;wake();
-  };
-  const leave=()=>{ptr.inside=false;wake()};
-  card.addEventListener('pointerenter',track);card.addEventListener('pointermove',track);card.addEventListener('pointerdown',track);
-  card.addEventListener('pointerleave',leave);card.addEventListener('pointercancel',leave);
-
-  const resize=()=>{
-    const dpr=Math.min(devicePixelRatio||1,2);
-    const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    draw();wake();
-  };
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)wake()}).observe(card);
-  canvas.classList.add('on');resize();
-})();
+// one video plays at a time (js/cuts.js hands over between the three cuts itself)
+document.addEventListener('play',e=>{const cuts=e.target.closest('.cuts__screen');document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!(cuts&&cuts.contains(v)))v.pause()})},true);
 </script>
-<script>
-// one video plays at a time
-document.addEventListener('play',e=>{document.querySelectorAll('.reel video,.flag-video video').forEach(v=>{if(v!==e.target)v.pause()})},true);
-</script>
+<script src="js/windows.js"></script>
+<script src="js/cuts.js"></script>
 <script src="js/shutter.js"></script>
+<script src="js/shops.js"></script>
+<script src="js/sign.js"></script>
 </body>
 </html>
