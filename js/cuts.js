@@ -37,7 +37,7 @@
       await until(to,()=>to.readyState>0);
       let resume=false; // set when a slow connection forced the old cut to wait
       for(let lead=.15;id===job;lead*=2){
-        if(!from.paused&&lead>2.4){from.pause();resume=true}
+        if(!from.paused&&lead>.6){from.pause();resume=true} // a slow phone would chase the playing cut forever
         if(from.paused){await seek(to,from.currentTime);if(from.paused)break;continue}
         const t=Math.min(from.currentTime+lead*from.playbackRate,to.duration);
         await seek(to,t);
